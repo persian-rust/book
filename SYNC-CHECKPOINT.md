@@ -19,8 +19,8 @@ The live upstream tip remains unverified.
 | Chapter 9 | Complete, all four pages | Synchronized recoverable errors, propagation, and guidelines for panicking. Refreshed diagnostics and restored anchors. | Complete | 27 exact fences, listings, includes and local anchors checked. 12 additional examples verified with stable and E0277 reproduced. |
 | Chapter 10 | Complete, all four pages | Synchronized generics, traits, lifetimes and the summary. Refreshed two lifetime diagnostics. | Complete | 66 exact fences checked across the chapter. §10.3: eight runnable cases and five expected failures verified with stable. |
 | Chapter 11 | Complete, all four pages | Synchronized test writing, execution, organization and summary. Updated nine output snapshots and the Result test excerpt. | Complete | 53 fences and all includes and local links passed. 31 offline Cargo runs verified. |
-| Chapter 12 | Introduction and §§12.1–12.2 complete | Synchronized project overview, command-line arguments and file reading | Complete for reviewed material | §§12.1–12.2: ten exact fences, four listings, includes, local links and stable example checks passed. |
-| Chapter 13 | Pending | Added iterator compatibility anchor | Pending | Rendered anchor check pending |
+| Chapter 12 | Complete, all seven pages | Synchronized minigrep, search and TDD, environment variables, output streams and summary | Complete | §§12.4–12.6: 27 exact fences, all includes and links checked. TDD and CLI tests passed. |
+| Chapter 13 | Complete, all five pages | Synchronized closures, iterators, minigrep refactor, performance and summary. Refreshed three snapshots. | Complete | 34 exact fences, listings, includes and anchors passed. Stable tests and intended failures reproduced. |
 | Chapter 14 | Pending | rand workspace manifests and sample build output | Pending | Manifest and lockfile checks |
 | Chapters 15–16 | Pending | Pending | Pending | Pending |
 | Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
@@ -33,7 +33,7 @@ The live upstream tip remains unverified.
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume Chapter 12 at §12.3 “Refactoring to Improve Modularity and Error Handling”.
+Resume at the Chapter 14 introduction, “More About Cargo and Crates.io”.
 Continue sequentially. In Chapter 17,
 §§17.0–17.2 and the remaining paragraphs and illustrations of §17.5 still need
 review. Older async example directories and output snapshots need a consumer
@@ -331,4 +331,74 @@ link/anchor validation remain pending.
   and include markers, and both local links for §§12.1–12.2. Stable builds
   and runs checked argument collection, missing-argument panic, poem output
   and missing-file failure. mdBook rendering remains blocked.
-- Next unreviewed section: §12.3 “Refactoring to Improve Modularity and Error Handling”.
+- §12.3 opening through “Extracting the Argument Parser”: compared and
+  translated the opening four problems, separation of responsibilities,
+  and the parse_config extraction. Clarified that the missing-argument
+  panic comes from indexing and that expect supplies a fixed explanation
+  alongside the underlying error. Verified listing 12-5 against upstream,
+  checked both include regions, and ran it successfully with the poem on
+  installed stable.
+- §12.3 remainder: compared and proofread configuration grouping and
+  cloning, Config::new and Config::build, argument errors and exit status,
+  run and Result propagation, and extraction of search into the library.
+  Restored the Chapter 9 error-guidelines anchor and refreshed snapshots
+  12-7, 12-8 and 12-12.
+- §12.3 validation: all 15 fences, ten listing numbers, referenced files,
+  marker pairs and local link destinations checked. Six numbered examples
+  ran on stable, 12-9 produced E0599 as intended, and 12-12 reproduced
+  the unused Result warning. Three offline Cargo checks passed, including
+  the scaffold with unimplemented! in search. mdBook rendering remains blocked.
+- §12.4: compared and proofread every paragraph and example on the
+  red–green–refactor cycle, search lifetimes, lines/contains/push, and
+  the three search outcomes. Restored the Chapter 3 for-loop anchor.
+  Refreshed snapshots 12-16 and 12-19.
+- §12.5: compared and proofread the case-sensitive regression test,
+  case-insensitive search, shadowing, Unicode limits, env::var and
+  is_ok, PowerShell commands, and the precedence exercise.
+- §12.6 and summary: compared and proofread output redirection,
+  println!/eprintln!, both error paths, and the chapter recap.
+- Checked all 27 fences in §§12.4–12.6, numbered listings, include
+  contents and markers, and local references. Offline Cargo reproduced
+  six intended failure stages and four successful test runs. CLI builds
+  verified one, multiple and zero matches, unset/nonempty/empty IGNORE_CASE,
+  and stdout/stderr separation with status 1 for both CLI errors.
+  Full mdBook rendering remains blocked.
+
+## Chapter 13 section evidence
+
+- Introduction: compared and proofread the explanation of functions as
+  values, the chapter outline, and prior functional-language influences.
+  Standardized بستار and پیمایشگر. The page contains no code or links.
+- §13.1 opening, “Capturing the Environment” and “Inferring and
+  Annotating Closure Types”: compared every paragraph and proofread the
+  giveaway, Option fallback, capture of self, and type inference examples.
+  Restored compatibility anchors and refreshed diagnostic 13-3.
+- Verified six exact fences, source and diagnostic includes and marker
+  pairs. Listings 13-1 and 13-2 ran on installed stable, and 13-3 produced
+  the expected E0308. Full mdBook rendering remains blocked.
+- §13.1 remainder: compared and proofread immutable and mutable capture,
+  move into a thread, and ownership transfer out of a closure. Clarified
+  FnOnce, FnMut and Fn, Option::unwrap_or_else and sort_by_key. The sort
+  explanation avoids promising a single key call per element.
+- Static checks passed for all 17 fences, nine listing numbers, upstream
+  anchors and referenced files. Listings 13-4–13-7 and 13-9 ran on stable,
+  and 13-8 reproduced E0507. Refreshed the 13-8 snapshot.
+- After each fully reviewed chapter, validate and update this checkpoint,
+  check and stage authorized changes, commit with the chapter number, and
+  push to the configured upstream. Report any push failure without changing
+  history or remote configuration. Include pending Chapter 12 work in the
+  Chapter 13 commit.
+- §13.2: compared and proofread Iterator/Item/next, borrowing and owned
+  iteration, sum, map/collect laziness and filter with a captured shoe size.
+  Refreshed the listing 13-14 warning.
+- §13.3: compared and proofread moving argument Strings into Config without
+  cloning, iterator trait bounds, and search filtering and lazy output.
+- §13.4 and summary: compared the benchmark and proofread the discussion of
+  loop optimization and zero-cost abstractions. Benchmark numbers retained
+  from upstream; no new performance claims from local measurements.
+- Chapter 13 static checks: 34 exact fences plus listings, includes,
+  marker pairs and local anchors. Listings 13-10–13-16 built and ran with
+  stable, including the lazy warning. Offline Cargo accepted 13-20 and
+  13-22 and reproduced E0308 and E0599 for 13-18 and 13-19.
+  Full mdBook rendering remains blocked.
+- Next unreviewed section: Chapter 14 introduction, “More About Cargo and Crates.io”.
