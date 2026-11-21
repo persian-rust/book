@@ -1,6 +1,6 @@
-## ضمیمه و: ترجمه‌های کتاب
+## ضمیمهٔ و: ترجمه‌های کتاب
 
-برای منابع به زبان‌هایی غیر از انگلیسی. بیشتر آن‌ها هنوز در حال پیشرفت هستند؛ برای کمک یا اطلاع دادن از ترجمه جدید، به [برچسب ترجمه‌ها][label] مراجعه کنید!
+در این ضمیمه منابعی به زبان‌هایی غیر از انگلیسی معرفی شده‌اند. بیشتر این ترجمه‌ها هنوز در دست انجام‌اند. برای مشارکت در ترجمه‌ها یا معرفی ترجمه‌ای تازه، به [برچسب ترجمه‌ها][label] مراجعه کنید.
 
 [label]: https://github.com/rust-lang/book/issues?q=is%3Aopen+is%3Aissue+label%3ATranslations
 
@@ -25,4 +25,7 @@
 - [हिंदी](https://github.com/venkatarun95/rust-book-hindi)
 - [ไทย](https://github.com/rust-lang-th/book-th)
 - [Danske](https://github.com/DanKHansen/book-dk)
-
+- [O'zbek](https://github.com/rust-lang-uz/book)
+- [Tiếng Việt](https://github.com/tuanemdev/rust-book-vn)
+- [Italiano](https://nixxo.github.io/rust-lang-book-it/)
+- [বাংলা](https://github.com/IsmailHosenIsmailJames/rust-book-bn)

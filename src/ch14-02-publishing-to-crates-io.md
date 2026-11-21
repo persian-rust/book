@@ -44,6 +44,8 @@ rendered, as shown in Figure 14-1.
 
 بیشتر نظرات مستندات به همه این بخش‌ها نیاز ندارند، اما این یک چک‌لیست خوب برای یادآوری جنبه‌هایی از کد شما است که کاربران علاقه‌مند به دانستن آن هستند.
 
+<a id="documentation-comments-as-tests"></a>
+
 #### نظرات مستندات به عنوان تست
 
 <<<<<<< HEAD
@@ -123,6 +125,9 @@ crate, as shown in Figure 14-2.
 <span class="caption">شکل 14-2: مستندات تولید شده برای `my_crate`، شامل توضیحات در مورد کل crate</span>
 
 نظرات مستندات داخل آیتم‌ها به ویژه برای توصیف crates و ماژول‌ها مفید هستند. از آن‌ها برای توضیح هدف کلی container استفاده کنید تا به کاربران خود در درک سازمان‌دهی crate کمک کنید.
+
+<a id="exporting-a-convenient-public-api"></a>
+<a id="exporting-a-convenient-public-api-with-pub-use"></a>
 
 ### صادرات یک API عمومی کارآمد با استفاده از `pub use`
 

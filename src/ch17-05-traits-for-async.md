@@ -77,24 +77,52 @@ loop {
 
 ### ویژگی‌های `Pin` و `Unpin`
 
-وقتی مفهوم pinning را در لیست ۱۷-۱۶ معرفی کردیم، با یک پیام خطای بسیار پیچیده مواجه شدیم. در اینجا بخش مرتبط با آن دوباره آمده است:
+در مثال ۱۷-۱۳ از ماکروی `trpl::join!` استفاده کردیم تا منتظر سه
+future بمانیم. اما تعداد futureهای یک مجموعه، مثلاً یک بردار، اغلب
+تا زمان اجرا مشخص نیست. در مثال ۱۷-۲۳، سه future را در یک بردار
+می‌گذاریم و به‌جای ماکرو، تابع `trpl::join_all` را فرا می‌خوانیم.
+این کد هنوز کامپایل نمی‌شود.
+
+<Listing number="17-23" caption="انتظار برای futureهای یک مجموعه"  file-name="src/main.rs">
+
+```rust,ignore,does_not_compile
+{{#rustdoc_include ../listings/ch17-async-await/listing-17-23/src/main.rs:here}}
+```
+
+</Listing>
+
+هر future را در یک `Box` قرار می‌دهیم تا یک شیء صفت (trait object)
+بسازیم، همان‌طور که در بخش بازگرداندن خطا از `run` در فصل ۱۲ انجام
+دادیم. در فصل ۱۸ اشیای صفت را به‌تفصیل بررسی می‌کنیم. چون همهٔ
+futureهای بی‌نام این مثال صفت `Future` را پیاده‌سازی می‌کنند،
+اشیای صفت اجازه می‌دهند با آن‌ها مانند مقداری از یک نوع مشترک کار کنیم.
+
+شاید این نکته غافلگیرکننده باشد. همهٔ این بلوک‌های ناهمگام
+`Future<Output = ()>` تولید می‌کنند، اما `Future` یک صفت است و
+کامپایلر حتی برای بلوک‌هایی که نوع خروجی یکسان دارند، برای هر بلوک
+یک enum جداگانه می‌سازد. همان‌طور که نمی‌توان دو نوع struct متفاوت
+را در یک `Vec` گذاشت، این نوع‌های تولیدشده را هم نمی‌توان مستقیماً
+در یک بردار ترکیب کرد.
+
+سپس مجموعهٔ futureها را به `trpl::join_all` می‌دهیم و با `await`
+منتظر نتیجه می‌مانیم. کامپایلر بخش زیر را در پیام خطا گزارش می‌کند.
 
 <!-- manual-regeneration
-cd listings/ch17-async-await/listing-17-16
+cd listings/ch17-async-await/listing-17-23
 cargo build
 copy *only* the final `error` block from the errors
 -->
 
 ```text
-error[E0277]: `{async block@src/main.rs:10:23: 10:33}` cannot be unpinned
+error[E0277]: `dyn Future<Output = ()>` cannot be unpinned
   --> src/main.rs:48:33
    |
 48 |         trpl::join_all(futures).await;
-   |                                 ^^^^^ the trait `Unpin` is not implemented for `{async block@src/main.rs:10:23: 10:33}`
+   |                                 ^^^^^ the trait `Unpin` is not implemented for `dyn Future<Output = ()>`
    |
    = note: consider using the `pin!` macro
            consider using `Box::pin` if you need to access the pinned value outside of the current scope
-   = note: required for `Box<{async block@src/main.rs:10:23: 10:33}>` to implement `Future`
+   = note: required for `Box<dyn Future<Output = ()>>` to implement `Future`
 note: required by a bound in `futures_util::future::join_all::JoinAll`
   --> file:///home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/futures-util-0.3.30/src/future/join_all.rs:29:8
    |
@@ -105,7 +133,12 @@ note: required by a bound in `futures_util::future::join_all::JoinAll`
    |        ^^^^^^ required by this bound in `JoinAll`
 ```
 
-این پیام خطا نه تنها به ما می‌گوید که باید مقادیر را pin کنیم، بلکه دلیل نیاز به pinning را نیز توضیح می‌دهد. تابع `trpl::join_all` یک ساختار به نام `JoinAll` بازمی‌گرداند. این ساختار به نوعی عمومی به نام `F` وابسته است که محدود به پیاده‌سازی ویژگی `Future` است. منتظر شدن مستقیم یک future با `await`، future را به‌طور ضمنی pin می‌کند. به همین دلیل نیازی نیست که از `pin!` در همه جاهایی که می‌خواهیم برای futures منتظر بمانیم، استفاده کنیم.
+یادداشت خطا پیشنهاد می‌کند مقادیر را با ماکروی `pin!` ثابت کنیم.
+یعنی آن‌ها را در نوع `Pin` قرار دهیم تا مقادیر در حافظه جابه‌جا نشوند.
+خطا می‌گوید `dyn Future<Output = ()>` باید صفت `Unpin` را
+پیاده‌سازی کند و در حال حاضر چنین نیست.
+
+تابع `trpl::join_all` یک ساختار به نام `JoinAll` بازمی‌گرداند. این ساختار به نوعی عمومی به نام `F` وابسته است که محدود به پیاده‌سازی ویژگی `Future` است. منتظر شدن مستقیم یک future با `await`، future را به‌طور ضمنی pin می‌کند. به همین دلیل نیازی نیست که از `pin!` در همه جاهایی که می‌خواهیم برای futures منتظر بمانیم، استفاده کنیم.
 
 
 با این حال، ما اینجا مستقیماً منتظر یک future نیستیم. در عوض، یک future جدید به نام `JoinAll` می‌سازیم با ارسال مجموعه‌ای از futures به تابع `join_all`. امضای `join_all` نیاز دارد که نوع آیتم‌های مجموعه، ویژگی `Future` را پیاده‌سازی کنند، و `Box<T>` فقط در صورتی ویژگی `Future` را پیاده‌سازی می‌کند که `T` که بسته‌بندی می‌کند، یک future باشد که ویژگی `Unpin` را پیاده‌سازی کرده است.
@@ -215,7 +248,21 @@ pub trait Future {
 
 </figure>
 
-اکنون به‌اندازه کافی می‌دانیم تا خطاهایی که برای آن فراخوانی `join_all` در فهرست 17-17 گزارش شدند را درک کنیم. ما در ابتدا سعی کردیم آینده‌های تولیدشده توسط بلوک‌های async را به یک `Vec<Box<dyn Future<Output = ()>>>` منتقل کنیم، اما همان‌طور که دیدیم، این آینده‌ها ممکن است ارجاعات داخلی داشته باشند، بنابراین ویژگی `Unpin` را پیاده‌سازی نمی‌کنند. آن‌ها نیاز به pin شدن دارند، و سپس می‌توانیم نوع `Pin` را به `Vec` ارسال کنیم، با اطمینان از اینکه داده‌های زیربنایی در آینده‌ها _جابه‌جا نخواهند شد_.
+اکنون به‌اندازه کافی می‌دانیم تا خطاهایی که برای آن فراخوانی `join_all` در مثال ۱۷-۲۳ گزارش شدند را درک کنیم. ما در ابتدا سعی کردیم آینده‌های تولیدشده توسط بلوک‌های async را به یک `Vec<Box<dyn Future<Output = ()>>>` منتقل کنیم، اما همان‌طور که دیدیم، این آینده‌ها ممکن است ارجاعات داخلی داشته باشند، بنابراین ویژگی `Unpin` را پیاده‌سازی نمی‌کنند. آن‌ها نیاز به pin شدن دارند، و سپس می‌توانیم نوع `Pin` را به `Vec` ارسال کنیم، با اطمینان از اینکه داده‌های زیربنایی در آینده‌ها _جابه‌جا نخواهند شد_.
+
+در مثال ۱۷-۲۴، ماکروی `pin!` را در محل تعریف هر سه future
+فرا می‌خوانیم و نوع شیء صفت را تغییر می‌دهیم.
+
+<Listing number="17-24" caption="ثابت کردن futureها برای انتقال آن‌ها به بردار">
+
+```rust
+{{#rustdoc_include ../listings/ch17-async-await/listing-17-24/src/main.rs:here}}
+```
+
+</Listing>
+
+حالا مثال کامپایل و اجرا می‌شود. می‌توانیم در زمان اجرا futureهایی
+به بردار اضافه کنیم یا از آن برداریم و سپس منتظر همهٔ آن‌ها بمانیم.
 
 `Pin` و `Unpin` بیشتر برای ساخت کتابخانه‌های سطح پایین یا وقتی که خودتان یک runtime می‌سازید مهم هستند، نه برای کد روزمره راست. وقتی این Traits را در پیام‌های خطا مشاهده می‌کنید، اکنون ایده بهتری از نحوه رفع کد خواهید داشت!
 
@@ -228,7 +275,7 @@ pub trait Future {
 > - [Chapter 2: Under the Hood: Executing Futures and Tasks][under-the-hood]
 > - [Chapter 4: Pinning][pinning]
 
-### The Stream Trait
+### صفت `Stream`
 
 اکنون که درک عمیق‌تری از Traits‌های `Future`، `Pin`، و `Unpin` داریم، می‌توانیم توجه خود را به Trait `Stream` معطوف کنیم. همانطور که در بخش معرفی streams توضیح داده شد، streams مشابه iteratorهای ناهمگام هستند. برخلاف `Iterator` و `Future`، در زمان نگارش این متن، تعریف `Stream` در کتابخانه استاندارد وجود ندارد، اما یک تعریف بسیار رایج از crate `futures` وجود دارد که در سراسر اکوسیستم استفاده می‌شود.
 

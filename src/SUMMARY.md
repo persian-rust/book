@@ -33,7 +33,7 @@
 - [شمارنده‌ها و تطابق الگو](ch06-00-enums.md)  
   - [تعریف یک Enum](ch06-01-defining-an-enum.md)  
   - [ساختار جریان کنترل `match`](ch06-02-match.md)  
-  - [جریان کنترل مختصر با `if let` و `let else`](ch06-03-if-let.md)  
+  - [ساده‌سازی جریان کنترل با `if let` و `let...else`](ch06-03-if-let.md)
 
 ## سواد پایه Rust
 
@@ -104,8 +104,8 @@
 - [Async و Await](ch17-00-async-await.md)  
   - [Futures و نحو Async](ch17-01-futures-and-syntax.md)  
   - [همزمانی با Async](ch17-02-concurrency-with-async.md)  
-  - [کار با تعداد دلخواهی از Futures](ch17-03-more-futures.md)  
-  - [Streams](ch17-04-streams.md)  
+  - [واگذاری کنترل و ترکیب futureها](ch17-03-more-futures.md)
+  - [جریان‌ها، توالی futureها در طول زمان](ch17-04-streams.md)
   - [بررسی عمیق صفت‌ها برای Async](ch17-05-traits-for-async.md)  
   - [Futures، Tasks، و Threads](ch17-06-futures-tasks-threads.md)  
 
@@ -139,6 +139,6 @@
   - [ب - عملگرها و نمادها](appendix-02-operators.md)  
   - [ج - صفت‌های قابل اشتقاق](appendix-03-derivable-traits.md)  
   - [د - ابزارهای توسعه مفید](appendix-04-useful-development-tools.md)  
-  - [ه - نسخه‌ها](appendix-05-editions.md)  
+  - [هـ - نگارش‌ها](appendix-05-editions.md)
   - [و - ترجمه‌های کتاب](appendix-06-translation.md)  
   - [ی - چگونه Rust ساخته می‌شود و "Nightly Rust"](appendix-07-nightly-rust.md)  

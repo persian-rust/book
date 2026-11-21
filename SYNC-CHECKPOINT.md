@@ -1,0 +1,334 @@
+# Persian Rust Book synchronization checkpoint
+
+English source: local main at 5c23042f85595490ad9f7412c4c6f57fe0b330d5.
+Historical comparison base: 3e9dc46aa563ca0c53ec826c41b05f10c5915925.
+Rust edition: 2024. The text assumes Rust 1.99.1 or later. The Persian toolchain
+pin was explicitly authorized and now matches the English pin, 1.99.
+The live upstream tip remains unverified.
+
+| Scope | Full semantic comparison | Content updates | Persian language review | Technical validation |
+| --- | --- | --- | --- | --- |
+| Chapter 1 | Complete across all four pages | Synchronized and proofread | Complete | Static and Linux example smoke tests passed. Full rendering and platform-specific validation blocked. |
+| Chapter 2 | Complete, all sections | Prose synchronized, missing anchors and comments restored, and listing dependency and diagnostic snapshots aligned | Complete | 36 fenced blocks, six listing metadata entries, 19 link definitions and include targets checked. Dependency-free input example passed on Linux with installed stable. Full guessing-game run blocked by dependency cache. |
+| Chapter 3 | Complete, all six pages | Synchronized §§3.2–3.5 and refreshed the statement/expression diagnostic | Complete | Static fences, includes, listing numbers and references passed. Four additional intended compile failures, three runnable samples and an array bounds panic verified. mdBook render blocked. |
+| Chapter 4 | Complete, all four pages | Synchronized the rest of §4.1, §4.2 and §4.3. Refreshed six compiler diagnostics and repaired outbound anchors. | Complete | 53 fences, nine numbered listings, seven images, includes, and local references verified. Six runnable and six compile-fail examples verified with stable. mdBook render blocked. |
+| Chapter 5 | Complete, all four pages | Synchronized the rest of §5.1, §5.2 and §5.3. Restored the standard stream note, corrected the rectangle explanation and refreshed two diagnostic snapshots. | Complete | 34 fences, 16 numbered listings, include markers and local references checked. Six runnable and three compile-fail examples passed with stable. mdBook render blocked. |
+| Chapter 6 | Complete, all four pages | Synchronized enum variants, Option, match, if let and let...else. Refreshed two diagnostics. | Complete | 36 exact fences, nine numbered listings, include markers and local references checked. Ten example runs and two compile failures reproduced with installed stable. mdBook render blocked. |
+| Chapter 7 | Complete, all six pages | Synchronized paths, visibility, imports, re-exports, and module files. Refreshed three diagnostics and aligned one example. | Complete | 35 exact fences, listing numbers, include contents and local references verified. Eleven library builds, three expected failures and a separate re-export client passed. |
+| Chapter 8 | Complete, all four pages | Synchronized vectors, UTF-8 strings and hash maps, and refreshed three diagnostics. | Complete | 44 exact fences, 25 listing numbers, include contents and local fragments passed. 22 numbered examples ran, two compile errors and bounds/UTF-8 panics verified. |
+| Chapter 9 | Complete, all four pages | Synchronized recoverable errors, propagation, and guidelines for panicking. Refreshed diagnostics and restored anchors. | Complete | 27 exact fences, listings, includes and local anchors checked. 12 additional examples verified with stable and E0277 reproduced. |
+| Chapter 10 | Complete, all four pages | Synchronized generics, traits, lifetimes and the summary. Refreshed two lifetime diagnostics. | Complete | 66 exact fences checked across the chapter. §10.3: eight runnable cases and five expected failures verified with stable. |
+| Chapter 11 | Complete, all four pages | Synchronized test writing, execution, organization and summary. Updated nine output snapshots and the Result test excerpt. | Complete | 53 fences and all includes and local links passed. 31 offline Cargo runs verified. |
+| Chapter 12 | Introduction and §§12.1–12.2 complete | Synchronized project overview, command-line arguments and file reading | Complete for reviewed material | §§12.1–12.2: ten exact fences, four listings, includes, local links and stable example checks passed. |
+| Chapter 13 | Pending | Added iterator compatibility anchor | Pending | Rendered anchor check pending |
+| Chapter 14 | Pending | rand workspace manifests and sample build output | Pending | Manifest and lockfile checks |
+| Chapters 15–16 | Pending | Pending | Pending | Pending |
+| Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
+| Chapters 18–19 | Pending | Pending | Pending | Pending |
+| Chapter 20 | Pending | Corrected the never-type examples in §20.3 | Edited material only | Build pending |
+| Chapter 21 | Pending | Pending | Pending | Pending |
+| Title page and foreword | Compared | Updated against current upstream | Reviewed | Static local page-target checks |
+| Introduction | Pending | Pending | Pending | Pending |
+| Appendices A–D | Pending | Pending | Pending | Pending |
+| Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
+| Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
+
+Resume Chapter 12 at §12.3 “Refactoring to Improve Modularity and Error Handling”.
+Continue sequentially. In Chapter 17,
+§§17.0–17.2 and the remaining paragraphs and illustrations of §17.5 still need
+review. Older async example directories and output snapshots need a consumer
+check before any removal. Verify terminology and rendered anchors across the
+book in the final review.
+
+## Chapter 1 section evidence
+
+| Source page | Paragraph-level comparison and language review | Technical evidence |
+| --- | --- | --- |
+| ch01-00-getting-started.md | Reviewed the introduction and all three learning goals. Restored the exact literal Hello, world! output. | All three goals match the source. |
+| ch01-01-installation.md | Reviewed installer options, command notation, Linux/macOS and Windows setup, troubleshooting, updates/removal, local docs, IDEs, and offline preparation. Corrected commit hash/date terminology and restored the dependency maintenance comment. | 11 fenced blocks and five reference destinations match upstream. Added explicit installation and troubleshooting anchors used by the book. |
+| ch01-02-hello-world.md | Reviewed the IDE note, project paths, both platform command sequences, main and macro anatomy, compiler outputs, and the ahead-of-time explanation. Corrected the Windows command and the underscore terminology. | 11 fenced blocks and three reference destinations match upstream. Listing 1-1 compiled with installed stable rustc and printed the exact expected text on Linux. |
+| ch01-03-hello-cargo.md | Reviewed Cargo roles, generated files and Git options, TOML and edition terminology, all build modes, conventions, and the summary. Restored the installation, editions, TOML, and Cargo reference definitions. | 10 fenced blocks and four reference destinations match upstream. cargo new, check, build, run, and release build passed offline with installed stable on Linux. |
+
+Chapter 1 static validation also confirmed both numbered listing metadata pairs,
+all internal reference destinations and explicit referenced anchors, and no
+Arabic yeh/kaf in the four pages. BLOCKED: rendered mdBook/RTL checks, live
+external-link checks, Windows/macOS execution, and the offline dependency
+download exercise. The smoke tests used installed stable rather than the
+unavailable pinned toolchain.
+
+Static checks passed for whitespace, migrated rand manifest and lockfile syntax,
+and the updated Chapter 17 includes. The checkout has no mdBook executable.
+Rustup could not activate 1.99 because its directory is read-only. The installed
+stable compiler reports 1.99.0. Offline Cargo checks with stable could not obtain
+chacha20 for rand or futures for trpl. Render, example execution, and full
+link/anchor validation remain pending.
+
+
+## Chapter 2 section evidence
+
+- Introduction through “Storing Values with Variables”: completed in the prior
+  execution. Preserved the review, adding the inbound section anchor.
+- “Receiving User Input” through “Testing the First Part”: matched each
+  paragraph, including append behavior, mutable references, the two Result
+  variants, byte counts, placeholders, and the sample run.
+- “Generating a Secret Number”: reviewed crate roles, SemVer bounds,
+  reproducible builds, update behavior, current rand API, and troubleshooting.
+  Fixed listing 2-3’s remaining 0.9.2 manifest and preserved the upstream
+  diagnostic and example output. Added compatibility anchors.
+- “Comparing the Guess” through the summary: reviewed Ordering, matching and
+  type inference, shadowing, trim and parse behavior, looping, and invalid
+  input. Restored inbound anchors and aligned compiler output, preserving
+  the deliberate compile failure. Kept public standard-library links for the
+  standalone Persian deployment.
+
+## Chapter 3 section evidence
+
+- Chapter introduction: every paragraph and the keywords note compared and
+  proofread, with the Appendix A reference preserved.
+- §3.1: reviewed immutability, mutable bindings, constant declarations and
+  scope, and shadowing including a change of type. Restored all four references
+  and compatibility anchors. All 10 fenced blocks match upstream.
+- §3.2 introduction: reviewed type categories, static typing, type
+  inference, and explicit type annotations. Both fenced blocks and the
+  included diagnostic match upstream.
+
+
+### Chapter 3 continuation
+
+- §3.2 “Scalar Types” through “Invalid Array Element Access”: paragraph-level
+  review and proofreading complete. Preserved table values, overflow methods,
+  Unicode boundaries, tuple and array behavior, arithmetic, and intentional
+  bounds panic. Added compatibility anchors and corrected the inbound link to
+  Chapter 8 with an anchor on its existing heading.
+- §3.3 “Functions”: paragraph-level review and proofreading complete.
+  Corrected statement/expression, parameters/arguments, and unit return
+  terminology. Preserved all 17 fenced blocks and refreshed the intentional
+  statement error snapshot.
+- §3.4 “Comments”: paragraph-level review and proofreading complete. Localized
+  one comment-only example while preserving code fences and comment syntax.
+- §3.5 “Control Flow” and chapter summary: paragraph-level review and
+  proofreading complete. Verified branch typing, return values and loop
+  labels, iteration behavior, and all three exercises.
+- Static checks covered 60 fences in §§3.2–3.5, numbering, include targets and
+  marker pairs, and reference destinations. On Linux with installed stable,
+  three runnable samples passed, four intentional compile failures reproduced,
+  and the invalid array example panicked at the expected bounds check.
+  BLOCKED: mdBook rendering and RTL browser validation.
+
+## Chapter 4 section evidence
+
+- Chapter introduction and §4.1 through “Variable Scope”: compared and
+  proofread the introduction, ownership overview, stack/heap note, three
+  ownership rules, and variable scope. Preserved Listing 4-1 and its named
+  snippet.
+
+
+### Chapter 4 continuation
+
+- §4.1 “The String Type” through “Return Values and Scope”: compared and
+  proofread allocation, cleanup, ownership transfer, Copy, clone, functions,
+  and return values. Preserved diagrams and translated their descriptions.
+- §4.2: compared and proofread reference validity, borrowing, the last use
+  of a borrow, data races, dangling references, and lifetimes.
+- §4.3 and summary: compared and proofread slices, byte indices and UTF-8
+  boundaries, stale indices, and deref coercion. Described as_bytes as yielding
+  a byte slice, consistent with its signature.
+- Terminology for later chapters: مالکیت (ownership), قرض گرفتن (borrowing),
+  ارجاع (reference), انتقال مالکیت (move), کپی (copy), کپی صریح با clone
+  (explicit clone), طول عمر (lifetime), دامنه (scope), and برش (slice).
+- All 53 Chapter 4 fences match upstream. Six diagnostic snapshots now match
+  upstream. The example directory and the seven referenced SVGs match upstream.
+  Six successful runs and six intended compile failures verified with
+  installed stable on Linux. BLOCKED: mdBook rendering and RTL browser checks.
+
+## Chapter 5 section evidence
+
+- Chapter introduction and §5.1 opening through Listing 5-4 compared and
+  proofread. Restored distinctions between a type and an instance, field
+  declaration and initialization, and field access and assignment.
+- §5.1 “Using the Field Init Shorthand” through “Ownership of Struct Data”:
+  compared and reviewed field shorthand, update syntax and partial moves,
+  tuple and unit-like structs, and lifetime requirements. Matched the quoted
+  snippets and compiler diagnostics to upstream.
+- §5.2: compared and reviewed the rectangle program, tuple and struct
+  refactoring, Display versus Debug, derive, and dbg! ownership and output
+  streams. Restored the stderr/stdout note and corrected the explanation of
+  why exchanging width and height matters for drawing.
+- §5.3: compared and reviewed method syntax, receiver borrowing/ownership,
+  automatic referencing and dereferencing, can_hold, associated functions,
+  multiple implementation blocks, and the summary. Preserved hidden code in
+  the quoted receiver example.
+- Terms: ساختار (struct), فیلد (field), نمونه (instance), متد (method),
+  تابع وابسته (associated function), بلوک پیاده‌سازی (implementation block).
+- All 34 fences match upstream, including blockquoted examples. Checked
+  listing numbering, includes and local references. Six executable samples
+  passed, and three intentional errors were reproduced with installed stable.
+  Listing 5-14 was checked with the preceding Rectangle definition.
+  BLOCKED: mdBook rendering and RTL browser validation.
+
+## Chapter 6 section evidence
+
+- Chapter introduction and §6.1 through the initial IpAddrKind definition:
+  compared and proofread the explanation of enumerating possible variants
+  and the IPv4/IPv6 example. Preserved the exact upstream code include.
+- §6.1 from “Enum Values” onward: compared and reviewed variant namespaces,
+  payloads and constructors, methods, Option and both variants, prelude,
+  generic parameters, and the full null example and quotation.
+- §6.2: compared and reviewed pattern order, arm results, bindings, matching
+  Option, exhaustiveness, and the distinction between binding a catch-all
+  and using the nonbinding underscore pattern. Restored Listing 6-5 markup.
+- §6.3 and summary: compared and reviewed if let and let...else, preserving
+  outer-scope bindings and clarifying that the else arm must diverge, as it
+  does via return in the example.
+- Terms: نوع شمارشی (enum), گونه (variant), تطبیق الگو (pattern matching),
+  بازو (arm), الگوی همه‌پذیر (catch-all), پوشش کامل (exhaustiveness).
+- All 36 fences match upstream. Include markers and local references passed.
+  Ten examples ran and the two deliberate failures produced E0277 and E0004.
+  BLOCKED: mdBook rendering and RTL browser validation.
+
+## Chapter 7 section evidence
+
+- Chapter introduction: compared and proofread code organization, public
+  interfaces, implementation privacy, nested scopes, and the module system.
+- §7.1: compared and proofread crate kinds, crate roots, package limits and
+  Cargo's file conventions. Restored the Chapter 1 Program Basics link.
+- §7.2: compared and proofread the module cheat sheet and restaurant module
+  tree. Preserved all file paths, both listing numbers, and exact includes.
+  Backyard ran and the restaurant library compiled with installed stable.
+- §7.3: compared and proofread absolute and relative paths, crate/self/super,
+  privacy across parent and child modules, public API design, and visibility
+  distinctions between struct fields and enum variants.
+- §7.4: compared and proofread import scope, parent-module convention, aliases,
+  re-exports, external packages, nested self imports, and glob imports.
+  Restored old/new cross-reference fragments and the rand maintenance note.
+- §7.5: compared and proofread how mod finds files, modern and legacy file
+  layouts, and why changing the file layout leaves the module tree and pub use
+  path intact. Preserved both listing stages and the alternate-path note.
+- Terms: مسیر مطلق (absolute path), مسیر نسبی (relative path), سطح دسترسی
+  (visibility), دامنه (scope), بازصادر کردن (re-exporting), and درخت
+  ماژول‌ها (module tree).
+- All 35 fences match the source. All include contents, listing numbers and
+  local references passed static checks. Eleven library examples compiled.
+  Three deliberate failures produced E0603/E0433. A separate Rust client built
+  and ran against the final split-module example via the re-exported path.
+  BLOCKED: full mdBook rendering, browser RTL checks, and offline execution
+  of rand-dependent examples.
+
+## Chapter 8 section evidence
+
+- Chapter introduction: compared and proofread the two explanatory passages,
+  the three collection definitions, and the closing outline. Used بردار
+  (vector), رشته (string), and نگاشت هش (hash map).
+- §8.1: compared and proofread vector construction, insertion, indexing and
+  get, borrowing when a push can reallocate, mutable iteration, enum-backed
+  elements, and cleanup. Preserved intentional panic and compile-fail markers.
+- §8.2: compared and proofread String and str ownership, construction and
+  concatenation, deref coercion, indexing, UTF-8 boundaries, Unicode scalar
+  values and grapheme clusters, and chars/bytes iteration. Restored upstream
+  compatibility anchors and aligned two diagnostic snapshots.
+- §8.3 and summary: compared and proofread HashMap lookup, copying and moving
+  keys/values, Entry and or_insert, counts based on the old value, the hashing
+  explanation, and all exercises. Repaired the lifetime section link.
+- Static checks passed for all 44 fences, numbered listings, code includes,
+  and local references. With installed stable, 22 numbered examples ran, the
+  two intended compile failures produced E0502/E0277, and invalid vector
+  indexing and invalid UTF-8 slicing both panicked as expected. Also checked
+  valid slice content, scalar and byte outputs, and unordered word counts.
+- Terms: بردار, رشته, برش رشته‌ای, نگاشت هش, مدخل (entry), مقدار نرده‌ای
+  یونیکد (Unicode scalar value), خوشهٔ نویسه‌ای (grapheme cluster).
+  BLOCKED: rendered mdBook and RTL browser validation.
+
+## Chapter 9 section evidence
+
+- Introduction and §9.1: compared and proofread recoverable/unrecoverable
+  errors, both panic initiators, unwind/abort behavior, bounds checks and
+  reading backtraces. Preserved the release profile snippet and upstream
+  illustrative backtrace. Updated two console snapshots and verified both
+  panics with RUST_BACKTRACE enabled using installed stable.
+- §9.2: compared and proofread all paragraphs, the nested match and closure
+  alternative, unwrap/expect, From conversions, Result and Option propagation,
+  and main exit codes. Refreshed 9-4 and 9-10 diagnostics. Clarified read-only
+  File::open mode. Restored compatibility anchors.
+- §9.3 and summary: compared and proofread all paragraphs, including prototypes
+  and tests, the guaranteed IP parse, contracts and invariants, and Guess field
+  privacy and validation. Restored the missing Chapter 18 link anchor.
+- Static checks passed for 27 exact fences and all numbered listings, include
+  paths and markers, and local reference anchors. The range-check example has
+  the same code with a different import order. Stable verified 12 additional
+  dependency-free examples, with missing-file panics, file creation and success
+  paths exercised where applicable. Listing 9-10 failed with E0277 as intended.
+  BLOCKED: mdBook render and rand-dependent example runs.
+
+## Chapter 10 section evidence
+
+- Introduction and “Removing Duplication by Extracting a Function”: compared
+  all paragraphs and proofread the generics, traits and lifetimes overview and
+  the largest-number walkthrough. Checked the three exact fences, includes and
+  anchor markers. Listings 10-1–10-3 built and ran on installed stable with the
+  expected maxima (100 and, in the two-list examples, 6000).
+- §10.1: compared and proofread the introduction and all five subsections.
+  Verified generic type declaration and UpperCamelCase, the PartialOrd
+  requirement, same-type and independently typed struct fields, Option and
+  Result variants, impl-level versus method-level parameters, f32-specific
+  methods, and the compile-time monomorphization walkthrough. Added source
+  anchors. All 15 fenced blocks, eight numbered listings and referenced
+  examples and outputs match the source. Six listings ran with stable.
+  Listings 10-5 and 10-7 failed with E0369 and E0308 as intended.
+- §10.2: compared and proofread all paragraphs and subsections, including
+  trait declarations and the orphan rule, required and default methods,
+  parameter and return-position impl Trait, where clauses, conditional methods,
+  and blanket implementations. Standardized صفت، قید صفت، پیاده‌سازی فراگیر.
+  Checked 21 exact fences, four numbered listings, include markers and both
+  local link targets. Three binaries ran in separate offline target directories,
+  six library sources compiled, the where-clause snippet compiled with its
+  surrounding imports, and mixed return types produced the intended E0308.
+- §10.3 and summary: compared and proofread the introduction, all ten
+  lifetime subsections, the combined generics example and the summary.
+  Distinguished scope from usable reference lifetime, clarified the common
+  lifetime in longest and the linkage of the three elision rules, and
+  preserved the distinction between 'static validity and actual use.
+  Restored old and current compatibility anchors and aligned diagnostic
+  snapshots 10-16 and 10-23 with upstream.
+- §10.3 checks: 27 exact fences, 10 listing numbers, all includes and marker
+  pairs, upstream anchors and both local cross-references passed. Eight
+  stable example runs passed, including listing 10-19 combined with 10-21.
+  Five failure cases reproduced E0597, E0106 or E0515 as intended.
+  Full mdBook rendering remains blocked.
+
+## Chapter 11 section evidence
+
+- Introduction: compared all five paragraphs and proofread the distinction
+  between proving correctness and testing behavior, the add_two example,
+  and the chapter overview. Standardized آزمون، آزمون واحد، آزمون یکپارچگی.
+  This page contains no listings or links.
+- §11.1: compared and proofread the test function structure, assertions,
+  custom failure messages, expected panics and Result-returning tests.
+  Restored the full cfg(test) module in the Result excerpt and updated seven
+  upstream output snapshots. Restored the Chapter 14 doc-test link target.
+- §11.2: compared and proofread parallel and serial execution, output
+  capture, test name filtering, and ignored tests. Updated two output snapshots
+  and clarified the Cargo filter position.
+- §11.3 and summary: compared and proofread unit test layout, conditional
+  compilation, private functions, integration test targets and shared helper
+  modules, and the library/binary split.
+- Verified 53 exact fences, numbered listings, include contents and marker
+  pairs, and local links and anchors. Verified 31 Cargo runs with installed
+  stable in temporary copies, including intentional assertion and panic
+  failures, expected substrings, output capture, filtering, ignored tests, and
+  standalone versus shared integration modules. mdBook rendering remains blocked.
+
+## Chapter 12 section evidence
+
+- Introduction: compared and proofread the command-line project overview,
+  grep arguments, environment configuration, stdout/stderr redirection,
+  ripgrep comparison and prerequisite concepts. Verified all seven local links.
+- §12.1: compared and proofread both subsections and the Unicode note.
+  Clarified the Cargo argument separator, the query/path order, collection
+  type inference, args versus args_os, and the program-name slot.
+- §12.2: compared and proofread sample-file setup, read_to_string and its
+  success result, temporary output and the transition to refactoring.
+- Verified ten exact fences, four numbered listings, all referenced files
+  and include markers, and both local links for §§12.1–12.2. Stable builds
+  and runs checked argument collection, missing-argument panic, poem output
+  and missing-file failure. mdBook rendering remains blocked.
+- Next unreviewed section: §12.3 “Refactoring to Improve Modularity and Error Handling”.
