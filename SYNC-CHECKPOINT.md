@@ -23,7 +23,7 @@ The live upstream tip remains unverified.
 | Chapter 13 | Complete, all five pages | Synchronized closures, iterators, minigrep refactor, performance and summary. Refreshed three snapshots. | Complete | 34 exact fences, listings, includes and anchors passed. Stable tests and intended failures reproduced. |
 | Chapter 14 | Complete, all six pages | Synchronized Cargo profiles, documentation, publishing, workspaces, installation and extensions | Complete | 38 exact fences, listing includes and figure paths checked. Offline profile builds, doctest, documentation, workspace, packaging, installation and extension checks passed. |
 | Chapter 15 | Complete, all seven pages | Synchronized smart pointers, cleanup, interior mutability, cycles and summary | Complete | 50 exact fences, all referenced content and local anchors checked. Stable example runs and expected failures verified. |
-| Chapter 16 | Pending | Pending | Pending | Pending |
+| Chapter 16 | Complete, all five pages | Synchronized threads, channels, shared state, Send/Sync and summary | Complete | 29 exact fences, listings, includes and anchors checked. Stable example runs and expected failures reproduced. |
 | Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
 | Chapters 18–19 | Pending | Pending | Pending | Pending |
 | Chapter 20 | Pending | Corrected the never-type examples in §20.3 | Edited material only | Build pending |
@@ -34,7 +34,7 @@ The live upstream tip remains unverified.
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume at the Chapter 16 introduction, “Fearless Concurrency”.
+Resume at the Chapter 17 introduction.
 Continue sequentially. In Chapter 17,
 §§17.0–17.2 and the remaining paragraphs and illustrations of §17.5 still need
 review. Older async example directories and output snapshots need a consumer
@@ -494,4 +494,34 @@ link/anchor validation remain pending.
   Listings 15-25–15-29 built and ran with stable. Verified the cycle counts,
   the None-to-Some transition, the Weak debug output, and final parent
   destruction and leaf counts. mdBook rendering remains blocked.
-- Next unreviewed section: Chapter 16 introduction, “Fearless Concurrency”.
+- Chapter 15 committed as f225ede94e599658be21f457a6fac1ac4ee05bbf.
+  Push to origin/main failed during SSH configuration parsing under the
+  sandbox UID mapping. The commit remains local.
+
+## Chapter 16 section evidence
+
+- Introduction: compared and proofread the distinction between concurrency
+  and parallelism, the scope of Rust's compile-time guarantees, Erlang's
+  example, and all four chapter topics. Standardized هم‌روندی and ریسه.
+- §16.1: compared and proofread every paragraph on processes and threads,
+  scheduling, spawn, JoinHandle and join placement, and move capture.
+  Restored compatibility anchors and aligned the moved-value snapshot.
+- Verified 12 fences, includes and the Chapter 13 capture link. Four programs
+  ran on stable, including both join-order examples. Listings 16-3 and 16-4
+  reproduced E0373 and the move-plus-drop variant reproduced E0382.
+- §16.2: compared and proofread channel creation, Sender and Receiver,
+  send ownership, recv versus try_recv, draining queued messages, and
+  multiple producers. Refreshed the 16-9 move diagnostic and restored
+  compatibility anchors.
+- Verified ten exact fences, six listing numbers, includes and markers.
+  Four examples built; three receiver examples ran. The multiple-producer
+  check asserts message completeness and each sender's order without
+  imposing a total order. Listings 16-6 and 16-9 reproduced E0282 and E0382.
+- §§16.3–16.4 and summary: compared and proofread shared-state access,
+  MutexGuard and automatic release, poisoning, Rc versus Arc, deadlocks,
+  and Send/Sync. Refreshed the 16-13 and 16-14 diagnostics.
+- All 29 Chapter 16 fences, listing numbers, includes, markers and local
+  anchors checked. Listings 16-12 and 16-15 each ran five times and gave
+  the expected results. 16-13 and 16-14 reproduced E0382 and E0277.
+  Full mdBook rendering remains blocked.
+- Next unreviewed section: Chapter 17 introduction.
