@@ -34,7 +34,7 @@ The live upstream tip remains unverified.
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume at the Chapter 17 introduction.
+Resume the final Persian prose review of §17.5 at “The Pin Type and the Unpin Trait”, then continue to §17.6.
 Continue sequentially. In Chapter 17,
 §§17.0–17.2 and the remaining paragraphs and illustrations of §17.5 still need
 review. Older async example directories and output snapshots need a consumer
@@ -524,4 +524,88 @@ link/anchor validation remain pending.
   anchors checked. Listings 16-12 and 16-15 each ran five times and gave
   the expected results. 16-13 and 16-14 reproduced E0382 and E0277.
   Full mdBook rendering remains blocked.
-- Next unreviewed section: Chapter 17 introduction.
+- Chapter 16 committed as c440471b6b2d763d2456486a943aea31355cd41d.
+  Push to origin/main failed during SSH configuration parsing under the
+  sandbox UID mapping. The commit remains local.
+
+## Chapter 17 section evidence
+
+- Opening through the transition to parallelism and concurrency: compared
+  and proofread all paragraphs on async runtimes, video export and download,
+  CPU-bound versus I/O-bound work, and blocking calls. Recheck previously revised sections
+  for completeness before committing the chapter.
+- §17.0 “Parallelism and Concurrency”: compared and proofread all
+  paragraphs, including task switching, dependencies and serial work,
+  single-core versus multicore execution, and async runtime behavior.
+  Localized all three captions and alt descriptions. Verified the same
+  three centered figure paths and matched the figure markup.
+- §17.1 opening and “Our First Async Program” through setup: compared and
+  proofread futures, polling, async suspension points, trpl re-exports and
+  the two-URL example's goal. The setup fence matches upstream and all three
+  link definitions are present. Runtime validation remains blocked by the
+  previously recorded dependency restrictions.
+- §17.1 “Defining the page_title Function”: compared and proofread all
+  paragraphs and the transformed-function walkthrough. Clarified HTTP
+  headers versus the body, lazy polling and iterator adapters, title
+  extraction with Option::map, postfix await, and the captured URL
+  reference in async move. All three fences match upstream. Verified
+  both listing include marker pairs and all three local references.
+  Async dependency-based checks remain blocked.
+- §17.1 remainder: compared and proofread runtime setup, block_on,
+  suspension and state machines, the async main diagnostic, and racing
+  the two URL futures with Either. Updated 17-4 and 17-5 to use block_on
+  and 17-5 to use select, matching the current source.
+- Verified all 11 §17.1 fences, five listing numbers, six included sources
+  with markers, and four local references. A standalone async main reproduced
+  E0752 on installed stable. The full async examples were not executed
+  because runtime dependencies remain unavailable.
+- §17.2 opening and “Creating a New Task with spawn_task”: compared
+  and proofread task spawning, the join handle, runtime shutdown and
+  joining two futures. Clarified that fair polling does not guarantee
+  one exact output order. Listings 17-6–17-8 now use upstream block_on.
+- Verified six fences, three listing numbers, three included sources
+  and their marker pairs, and both Chapter 16 anchors. Examples
+  17-6–17-8 were not executed because async dependencies remain unavailable.
+- §17.2 remainder: compared and proofread async channel setup, recv
+  suspension, sequential blocks, join, channel shutdown via async move,
+  and multiple producers with join!. Aligned sources 17-9–17-13.
+- All 12 fences, eight listing numbers, include targets and markers,
+  and six local cross-references passed static checks. Listings 17-9–17-13
+  were not executed because async dependencies remain unavailable. 17-10
+  and 17-11 are intentional nontermination examples.
+- §17.3 fully revalidated paragraph by paragraph, through “Building Our
+  Own Async Abstractions.” Standardized the terminology for futures,
+  threads, and starvation. Clarified blocking on the same thread,
+  cooperative suspension, and completion versus timeout.
+- All ten fences, seven numbered listings, source bytes and include
+  markers, and the async-program link matched. Listings 17-14–17-20 were
+  not run due to unavailable async dependencies; 17-18 and 17-19 are
+  intentionally incomplete. git diff --check passed.
+- §17.4 fully revalidated paragraph by paragraph. Clarified that next
+  produces a future for a stream element, standardized پیمایشگر, and
+  proofread the Stream/StreamExt distinction and the E0599 explanation.
+- All three fences, two listing numbers, source bytes and markers, and
+  both local cross-references matched. Listings 17-21 and 17-22 were not
+  built or run because async dependencies remain unavailable. The E0599
+  snapshot was checked against upstream, not reproduced locally.
+- §17.5 opening and “The Future Trait”: compared and proofread Output,
+  poll, Context, Ready/Pending, and scheduling versus the illustrative
+  polling loop. Restored the message-passing reference and upstream
+  heading anchor. All four fences match upstream and the local link resolves.
+  The two illustrative polling snippets are marked ignore.
+- §17.5 “The Pin Type and the Unpin Trait” and “The Stream Trait”:
+  completed the source comparison and final Persian prose pass. Clarified
+  the address guarantee for the pointee, self-referential state, and how
+  Stream and StreamExt relate to Future. Verified the 17-23 E0277 snapshot
+  against upstream; the diagnostic was not reproduced locally.
+- §17.6 and summary: revalidated paragraph by paragraph. Standardized
+  thread terminology and checked the examples and guidance for choosing
+  async, threads, or both.
+- Chapter 17 content review complete. Chapter-wide static validation
+  verified all 48 fenced blocks against upstream, numbered listings, include
+  targets and markers, figures, and local references. git diff --check passed.
+  Async listings 17-01 through 17-24 were not executed because dependencies
+  were unavailable. Intentional compile failures, ignored snippets, and
+  nonterminating examples were not executed.
+- Next pending review: Chapter 18 opening, “Object-Oriented Programming
+  Features of Rust.”
