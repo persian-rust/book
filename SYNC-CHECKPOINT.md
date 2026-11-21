@@ -22,7 +22,8 @@ The live upstream tip remains unverified.
 | Chapter 12 | Complete, all seven pages | Synchronized minigrep, search and TDD, environment variables, output streams and summary | Complete | §§12.4–12.6: 27 exact fences, all includes and links checked. TDD and CLI tests passed. |
 | Chapter 13 | Complete, all five pages | Synchronized closures, iterators, minigrep refactor, performance and summary. Refreshed three snapshots. | Complete | 34 exact fences, listings, includes and anchors passed. Stable tests and intended failures reproduced. |
 | Chapter 14 | Complete, all six pages | Synchronized Cargo profiles, documentation, publishing, workspaces, installation and extensions | Complete | 38 exact fences, listing includes and figure paths checked. Offline profile builds, doctest, documentation, workspace, packaging, installation and extension checks passed. |
-| Chapters 15–16 | Pending | Pending | Pending | Pending |
+| Chapter 15 | Complete, all seven pages | Synchronized smart pointers, cleanup, interior mutability, cycles and summary | Complete | 50 exact fences, all referenced content and local anchors checked. Stable example runs and expected failures verified. |
+| Chapter 16 | Pending | Pending | Pending | Pending |
 | Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
 | Chapters 18–19 | Pending | Pending | Pending | Pending |
 | Chapter 20 | Pending | Corrected the never-type examples in §20.3 | Edited material only | Build pending |
@@ -33,7 +34,7 @@ The live upstream tip remains unverified.
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume at the Chapter 15 introduction, “Smart Pointers”.
+Resume at the Chapter 16 introduction, “Fearless Concurrency”.
 Continue sequentially. In Chapter 17,
 §§17.0–17.2 and the remaining paragraphs and illustrations of §17.5 still need
 review. Older async example directories and output snapshots need a consumer
@@ -440,4 +441,57 @@ link/anchor validation remain pending.
   directories. Registry-dependent validation and mdBook rendering remain blocked.
 - Chapter 14 static validation: 38 exact fences, listing numbers, includes,
   source anchors and figures matched. No merge markers remain on these pages.
-- Next unreviewed section: Chapter 15 introduction, “Smart Pointers”.
+- Chapter 14 committed as cee477a034a65ad9598be9fb33afbda40f7089aa.
+  Push to origin/main failed during SSH configuration parsing under the
+  sandbox UID mapping. The local commit is preserved.
+
+## Chapter 15 section evidence
+
+- Introduction: compared and proofread pointer and reference semantics,
+  ownership, reference counting, Deref/Drop, the standard-library overview,
+  interior mutability and memory leaks. This page contains no listings.
+- §15.1: compared and proofread heap allocation and ownership transfer,
+  recursive cons lists, enum layout and pointer indirection. Preserved
+  figure styling, restored source anchors and linked to the existing
+  Chapter 18 compatibility anchor. Updated diagnostic 15-3.
+- Eight fenced blocks, includes and both figure paths verified. Listings
+  15-1 and 15-5 ran with installed stable. Listings 15-2 and 15-3
+  produced E0072 as intended.
+- §15.2: compared and proofread the explicit dereference examples, MyBox,
+  Target, and the shared and mutable dereference coercion rules.
+  Restored compatibility anchors and aligned both error snapshots.
+- §15.3: compared and proofread automatic cleanup, dropping local bindings
+  in reverse order, and early cleanup with std::mem::drop. Matched the
+  three example sources and snapshots to upstream.
+- Verified 17 exact fences, include markers and local reference targets.
+  Nine listings built and ran with stable, including both cleanup order
+  checks. Listings 15-9 and 15-15 failed with E0614 and E0040 as intended.
+- §15.4: compared and proofread shared ownership, the Box move error,
+  Rc::clone versus deep copying, strong counts and automatic decrements.
+  Restored anchors, verified the Weak cross-reference and figure, and aligned
+  diagnostic 15-17. Five exact fences and their source includes checked.
+  Listings 15-18 and 15-19 ran and logged counts 1, 2, 3, 2 as applicable.
+  Listing 15-17 failed with E0382 as intended.
+- §15.5 through the opening of “Using Interior Mutability”: compared and
+  proofread the introduction, the runtime borrow rules, the Box/Rc/RefCell
+  comparison, and the immutable binding example. Clarified that RefCell is
+  unsuitable for shared concurrent access and that an incompatible borrow
+  panics. Both includes match upstream and installed stable reproduced E0596.
+- §15.5 remainder: compared and proofread the mock messenger, the
+  Ref/RefMut guards and runtime borrow lifetimes, and Rc<RefCell<i32>>
+  shared mutation. Refreshed the 15-21 and 15-23 diagnostic snapshots.
+- Verified ten fences and all source includes, markers and the Chapter 5
+  cross-reference. Listings 15-20 and 15-22 built in test mode; the mock
+  test passed. 15-21 reproduced E0596, 15-23 compiled and panicked on the
+  second mutable borrow (stable wording: “RefCell already borrowed”), and
+  15-24 printed the shared value 15 through all three lists.
+- §15.6 and summary: compared and proofread strong ownership cycles,
+  value destruction versus freeing the allocation retained by Weak,
+  upgrade returning Option<Rc<T>>, and parent-child relationships.
+  Restored the missing listing 15-25 include markers.
+- Chapter-wide static validation checked all 50 exact fences, numbered
+  listings, includes, markers, figures and local cross-reference anchors.
+  Listings 15-25–15-29 built and ran with stable. Verified the cycle counts,
+  the None-to-Some transition, the Weak debug output, and final parent
+  destruction and leaf counts. mdBook rendering remains blocked.
+- Next unreviewed section: Chapter 16 introduction, “Fearless Concurrency”.
