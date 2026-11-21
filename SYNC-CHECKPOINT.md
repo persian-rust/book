@@ -21,7 +21,7 @@ The live upstream tip remains unverified.
 | Chapter 11 | Complete, all four pages | Synchronized test writing, execution, organization and summary. Updated nine output snapshots and the Result test excerpt. | Complete | 53 fences and all includes and local links passed. 31 offline Cargo runs verified. |
 | Chapter 12 | Complete, all seven pages | Synchronized minigrep, search and TDD, environment variables, output streams and summary | Complete | §§12.4–12.6: 27 exact fences, all includes and links checked. TDD and CLI tests passed. |
 | Chapter 13 | Complete, all five pages | Synchronized closures, iterators, minigrep refactor, performance and summary. Refreshed three snapshots. | Complete | 34 exact fences, listings, includes and anchors passed. Stable tests and intended failures reproduced. |
-| Chapter 14 | Pending | rand workspace manifests and sample build output | Pending | Manifest and lockfile checks |
+| Chapter 14 | Complete, all six pages | Synchronized Cargo profiles, documentation, publishing, workspaces, installation and extensions | Complete | 38 exact fences, listing includes and figure paths checked. Offline profile builds, doctest, documentation, workspace, packaging, installation and extension checks passed. |
 | Chapters 15–16 | Pending | Pending | Pending | Pending |
 | Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
 | Chapters 18–19 | Pending | Pending | Pending | Pending |
@@ -33,7 +33,7 @@ The live upstream tip remains unverified.
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume at the Chapter 14 introduction, “More About Cargo and Crates.io”.
+Resume at the Chapter 15 introduction, “Smart Pointers”.
 Continue sequentially. In Chapter 17,
 §§17.0–17.2 and the remaining paragraphs and illustrations of §17.5 still need
 review. Older async example directories and output snapshots need a consumer
@@ -401,4 +401,43 @@ link/anchor validation remain pending.
   stable, including the lazy warning. Offline Cargo accepted 13-20 and
   13-22 and reproduced E0308 and E0599 for 13-18 and 13-19.
   Full mdBook rendering remains blocked.
-- Next unreviewed section: Chapter 14 introduction, “More About Cargo and Crates.io”.
+- Chapter 13 and pending Chapter 12 work committed as
+  3ad4b96d92db69d4e84c1b511396f22b13126f0d. Push to origin/main failed
+  before reaching the remote because SSH rejected permissions or ownership
+  on /etc/ssh/ssh_config.d/20-omarchy-keepalive.conf.
+
+## Chapter 14 section evidence
+
+- Introduction: compared both paragraphs and all five topics. Revised the
+  terminology for workspaces, release profiles and executables, retaining
+  the RTL markup and link destinations.
+- Remote verification of 3ad4b96d92db69d4e84c1b511396f22b13126f0d
+  remains unverified. git ls-remote failed during SSH configuration parsing
+  under the sandbox UID mapping. Translation continued.
+- §14.1: compared and proofread all paragraphs and three blocks.
+  Verified default dev, release and overridden dev profiles in a temporary
+  offline Cargo project using installed stable.
+- §14.2 opening through “Commonly Used Sections”: compared and proofread
+  registry and publishing overview, documentation comments, cargo doc,
+  and Examples/Panics/Errors/Safety guidance. Removed a committed conflict
+  marker in this reviewed range. Matched listing 14-1 to upstream and
+  verified the figure exists and offline rustdoc produces add_one HTML.
+- §14.2 from “Documentation Comments as Tests” through “Exporting a
+  Convenient Public API”: compared and proofread doctests, inner versus outer
+  documentation comments, public paths, and re-exports of local and dependency
+  items. Resolved committed conflict markers in this range and retained the
+  centered figures and compatibility anchors.
+- Seven exact fenced blocks, six listing includes and their markers, and
+  four figure paths checked for the reviewed §14.2 material. Offline Cargo
+  generated documentation for 14-1, 14-2, 14-3 and 14-5. The 14-1 doctest passed.
+- §14.2 remainder: compared and proofread account setup, token storage,
+  package metadata and SPDX, publishing and version bumps, and yanking.
+  Verified the packaging workflow with a local example. No registry operations.
+- §§14.3–14.5 and summary: compared and proofread workspace membership,
+  resolver and dependency behavior, installation roots and binary targets,
+  and custom subcommands. Offline workspace run and selected tests passed.
+  Local packaging, install and custom command checks passed in temporary
+  directories. Registry-dependent validation and mdBook rendering remain blocked.
+- Chapter 14 static validation: 38 exact fences, listing numbers, includes,
+  source anchors and figures matched. No merge markers remain on these pages.
+- Next unreviewed section: Chapter 15 introduction, “Smart Pointers”.
