@@ -27,7 +27,7 @@ The live upstream tip remains unverified.
 | Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
 | Chapter 18 | Complete, all four pages | Synchronized OOP, trait objects, state pattern and type-driven transitions | Complete | 23 fences verified. Offline stable Cargo checks and runtime assertions passed as applicable. |
 | Chapter 19 | Complete, all four pages | Synchronized pattern positions, refutability, syntax and summary | Complete | 43 fences and include targets verified. Stable edition 2024 examples, diagnostics and warnings checked. |
-| Chapter 20 | Pending | Corrected the never-type examples in §20.3 | Edited material only | Build pending |
+| Chapter 20 | Complete, all six pages | Synchronized unsafe Rust, advanced traits/types, closures and macros | Complete | 83 fences plus includes, listings and references verified. Applicable stable runs, compile failures, FFI and HelloMacro checked. |
 | Chapter 21 | Pending | Pending | Pending | Pending |
 | Title page and foreword | Compared | Updated against current upstream | Reviewed | Static local page-target checks |
 | Introduction | Pending | Pending | Pending | Pending |
@@ -35,7 +35,7 @@ The live upstream tip remains unverified.
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume at the Chapter 20 introduction.
+Resume at the Chapter 21 introduction.
 
 ## Chapter 1 section evidence
 
@@ -656,4 +656,59 @@ link/anchor validation remain pending.
   targets match the source. Stable rustc 1.99.0 ran numbered and unnumbered
   §19.3 examples, reproduced E0382 and the ambiguous rest-pattern error,
   and verified the expected unused-variable warning.
-- Next unreviewed section: Chapter 20 introduction.
+- Chapter 19 committed as 0877c96357350946342e71ab45143ec1da3975af.
+  Sandbox SSH rejected its system configuration. Normal push outside the
+  sandbox succeeded and origin/main points to the commit.
+
+## Chapter 20 section evidence
+
+- Introduction: compared and proofread the opening, five topic descriptions,
+  and transition. No executable examples or external references on this page.
+- §20.1 through “Creating a Safe Abstraction over Unsafe Code”: compared
+  and proofread conservative analysis, safety contracts, raw borrows and
+  dereferencing, unsafe calls and explicit blocks, and disjoint slices.
+  Clarified the 2024 lint and the empty suffix at mid == len.
+- Ten exact fences, referenced bytes and include markers checked in this
+  range. On stable rustc 1.99.0 (b940084d7) in edition 2024, 20-1, 20-3,
+  20-4 and 20-6 ran successfully. 20-2 and 20-7 were compile-only.
+  20-5 produced E0499; temporary checks reproduced E0133 and
+  unsafe_op_in_unsafe_fn. No undefined-behavior example was run.
+- §20.1 remainder: compared and proofread FFI, ABI, symbol export, static
+  storage and borrowing, unsafe traits, unions, Miri and safety guidance.
+  Corrected the upstream C abs claim for INT_MIN while retaining the -3
+  demonstration. Matched the Miri diagnostic to the source without running it.
+- All 17 §20.1 fences, numbered listings, includes, markers and local targets
+  checked. Stable 1.99.0 ran 20-8 through 20-12, and a temporary C client
+  called the Rust shared-library export. A compile-only check reproduced
+  static_mut_refs. No intentional undefined behavior was executed.
+- §20.2 through associated types: compared and proofread the Iterator and
+  Counter examples and their distinction from generic trait parameters.
+  Three exact fences and includes verified; all three sources compiled.
+- §20.2 remainder: compared and proofread default type parameters, Add,
+  fully qualified calls, supertraits and newtype wrappers. Refreshed E0790
+  and E0277 snapshots. Stable edition 2024 checks reproduced both errors,
+  and runnable examples verified the method choices and formatted output.
+- §20.3: compared and proofread newtypes and aliases, Result aliases, never,
+  DSTs and ?Sized. Preserved the Chapter 18 Sized anchor and the prior
+  correction that ! is a type with no values. Clarified that dyn Trait,
+  not a trait declaration itself, is the DST. Verified both compile failures
+  and other applicable examples. The infinite loop was compile-only.
+- §§20.2–20.3: 40 exact fences, listing numbers, includes, markers and
+  local reference anchors verified.
+- §20.4: compared and proofread function pointers, named functions in map,
+  tuple-variant constructors, closure return types and boxed trait objects.
+  Corrected the 20-30 caption to name ToString::to_string and redirected the
+  Pin/Unpin link to §17.5. Eight fences and local references checked;
+  20-28–20-34 validated with stable 1.99.0, including E0308 in 20-33.
+- §20.5 and summary: compared and proofread macro expansion, repetition,
+  TokenStream and all three procedural forms, and the complete two-crate
+  HelloMacro workflow. Corrected the upstream listing number, local macro
+  scope explanation, unnecessary panic claim, derive applicability,
+  and Cargo.toml include end line (11, not 12).
+- Chapter-wide static validation covered 83 fences (one corrected include
+  range), numbered listings, includes, markers and local reference targets.
+  Edition 2024 stable checks passed for vec! with zero and three inputs,
+  the manual HelloMacro client, and the locked procedural HelloMacro
+  client after downloading dependencies outside the sandbox. Both clients
+  printed the expected greeting. Illustrative placeholders were not run.
+- Next unreviewed section: Chapter 21 introduction.
