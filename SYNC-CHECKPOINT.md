@@ -26,7 +26,7 @@ The live upstream tip remains unverified.
 | Chapter 16 | Complete, all five pages | Synchronized threads, channels, shared state, Send/Sync and summary | Complete | 29 exact fences, listings, includes and anchors checked. Stable example runs and expected failures reproduced. |
 | Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
 | Chapter 18 | Complete, all four pages | Synchronized OOP, trait objects, state pattern and type-driven transitions | Complete | 23 fences verified. Offline stable Cargo checks and runtime assertions passed as applicable. |
-| Chapter 19 | Pending | Pending | Pending | Pending |
+| Chapter 19 | Complete, all four pages | Synchronized pattern positions, refutability, syntax and summary | Complete | 43 fences and include targets verified. Stable edition 2024 examples, diagnostics and warnings checked. |
 | Chapter 20 | Pending | Corrected the never-type examples in §20.3 | Edited material only | Build pending |
 | Chapter 21 | Pending | Pending | Pending | Pending |
 | Title page and foreword | Compared | Updated against current upstream | Reviewed | Static local page-target checks |
@@ -35,7 +35,7 @@ The live upstream tip remains unverified.
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume at the Chapter 19 introduction.
+Resume at the Chapter 20 introduction.
 
 ## Chapter 1 section evidence
 
@@ -629,4 +629,31 @@ link/anchor validation remain pending.
   the intentional errors in 18-10, 18-11 and 18-17. A temporary client
   confirmed DraftPost rejects content and approve at compile time.
   Used rustc 1.99.0 (b940084d7 2026-09-28), installed stable.
-- Next unreviewed section: Chapter 19 introduction.
+- Chapter 18 committed as 842b17868d1ee828918a61a0bdd9d12f31bc52e2.
+  Sandboxed SSH failed with exit 128. Normal push outside the sandbox
+  succeeded and origin/main points to that commit.
+
+## Chapter 19 section evidence
+
+- Introduction: compared each paragraph and all five list items, preserved
+  the RTL list and verified the three inline patterns.
+- §19.1: compared and proofread every paragraph on match, let, if let,
+  while let, for and parameter patterns. Preserved both HTML syntax
+  illustrations. Corrected the inherited upstream let-chain restriction
+  for edition 2024 and distinguished its branch behavior from the example.
+- §19.2: compared and proofread refutability, let...else and match coverage.
+  Clarified that exhaustive matches can consist entirely of refutable
+  patterns and refreshed diagnostic snapshots 19-8 and 19-10.
+- All 16 fences, ten listing numbers, include targets and markers, and
+  the ignoring-values anchor checked. Stable rustc 1.99.0 (b940084d7)
+  built and ran eight listings and a temporary 2024 let-chain, reproduced
+  E0308 and E0005, and emitted the expected irrefutability warning.
+- §19.3 and summary: compared and proofread literals, name shadowing,
+  alternatives, inclusive ranges, nested destructuring, ignoring values,
+  guards and @ bindings. Preserved compatibility anchors and clarified
+  guarded arms in exhaustiveness checks. Recorded both output lines of 19-27.
+- Chapter-wide check: 43 fences, numbered listings, includes and marker
+  targets match the source. Stable rustc 1.99.0 ran numbered and unnumbered
+  §19.3 examples, reproduced E0382 and the ambiguous rest-pattern error,
+  and verified the expected unused-variable warning.
+- Next unreviewed section: Chapter 20 introduction.
