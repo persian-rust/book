@@ -763,8 +763,7 @@ link/anchor validation remain pending.
   only in 21-21. The last two servers exited successfully after two
   jobs, logged all four worker disconnects and joins, and refused a
   third connection after exit.
-- Chapter 21 content review is complete. Next unreviewed page:
-  front matter, `src/title-page.md`, opening credits and edition note.
+- Chapter 21 content review is complete.
 
 
 ## Front matter and appendices
@@ -781,3 +780,22 @@ link/anchor validation remain pending.
   TOC destination parity. Kept the custom Persian TOC groupings.
 - Next unreviewed content: appendix landing page, `src/appendix-00.md`,
   then Appendix A, “Keywords.”
+- Front matter commit 693ff090 was pushed to origin/main.
+- Appendix introduction and Appendix A: compared and proofread the
+  introduction, current and reserved keyword lists, and raw identifiers.
+  Verified the exact keyword order and all three fences. On stable
+  1.99.0 the raw identifier assertion ran successfully and the bare
+  keyword produced the expected parser error.
+- mdBook 0.4.45 and the repository preprocessors were installed under
+  /tmp. A complete HTML build succeeded. The generated Chapter 21 page
+  has lang=fa and dir=rtl and references the protected custom CSS.
+  Browser-level layout review remains pending. A preliminary crawl of
+  137 HTML files found three unresolved targets: the local unstable-book
+  test link, the Chapter 4 clone anchor, and the Appendix G unstable
+  features anchor. No conflict markers were found in current src Markdown.
+- Async recheck: stable locked offline Cargo checks passed for 17-03–06,
+  17-20 and 17-29 after fetching dependencies for 17-04 and 17-06.
+  Other listings still encountered uncached locked dependency versions.
+  These were compile checks; async examples were not executed.
+- Next unreviewed page: Appendix B, “Operators and Symbols,” starting
+  with its opening paragraph.
