@@ -817,5 +817,10 @@ link/anchor validation remain pending.
   verified rustfmt, the unused_mut warning, the exact cargo fix edit,
   the intentional Clippy approx_constant error, and the warning-free
   corrected code. IDE installation was not performed.
-- Next unreviewed page: Appendix E, “Editions,” starting with its
-  opening paragraph.
+- Appendix E: compared and proofread every paragraph and retained the
+  RTL list. Standardized the terminology for editions, named
+  cargo fix --edition, and corrected the upstream claim that edition
+  effects are limited to parsing. Stable 1.99.0 compiled and ran mixed
+  Rust 2015/2024 client and library examples in both directions.
+- Next unreviewed page: Appendix F, “Translations of the Book,” starting
+  with its opening paragraph.
