@@ -28,14 +28,14 @@ The live upstream tip remains unverified.
 | Chapter 18 | Complete, all four pages | Synchronized OOP, trait objects, state pattern and type-driven transitions | Complete | 23 fences verified. Offline stable Cargo checks and runtime assertions passed as applicable. |
 | Chapter 19 | Complete, all four pages | Synchronized pattern positions, refutability, syntax and summary | Complete | 43 fences and include targets verified. Stable edition 2024 examples, diagnostics and warnings checked. |
 | Chapter 20 | Complete, all six pages | Synchronized unsafe Rust, advanced traits/types, closures and macros | Complete | 83 fences plus includes, listings and references verified. Applicable stable runs, compile failures, FFI and HelloMacro checked. |
-| Chapter 21 | Pending | Pending | Pending | Pending |
+| Chapter 21 | Introduction complete | Synchronized the project plan and removed duplicate introduction content | Reviewed for introduction | Verified the single retained figure and RTL list. |
 | Title page and foreword | Compared | Updated against current upstream | Reviewed | Static local page-target checks |
 | Introduction | Pending | Pending | Pending | Pending |
 | Appendices A–D | Pending | Pending | Pending | Pending |
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume at the Chapter 21 introduction.
+Resume at §21.1, “Building a Single-Threaded Web Server”.
 
 ## Chapter 1 section evidence
 
@@ -711,4 +711,57 @@ link/anchor validation remain pending.
   the manual HelloMacro client, and the locked procedural HelloMacro
   client after downloading dependencies outside the sandbox. Both clients
   printed the expected greeting. Illustrative placeholders were not run.
-- Next unreviewed section: Chapter 21 introduction.
+- Chapter 20 committed as 9400239c2559094049e93e642923e96623d74625.
+  Sandboxed SSH failed; the normal push outside the sandbox succeeded.
+  origin/main points to that commit. The incomplete 20-40 macro scaffold
+  reproduced E0425 once dependencies were available.
+
+## Chapter 21 section evidence
+
+- Introduction: compared and proofread the project overview, all five
+  steps, the figure caption and alt text, and the rationale for manually
+  building a synchronous HTTP server. Removed duplicated prose and figure;
+  retained the RTL list wrapper and used the upstream ordered list.
+- §21.1: compared and proofread from the opening through refactoring.
+  Clarified TCP byte streams, the blank line terminating HTTP headers,
+  and byte counts in Content-Length. Preserved all 15 upstream fences
+  and verified include paths and markers. Listing sources and HTML match
+  upstream. Listings 21-01 and 21-02 compiled with Rust stable 1.99.0
+  (b940084d7, 2026-09-28), edition 2024, with expected unused-code warnings.
+- §21.2: compared and proofread the opening, slow request, throughput,
+  one thread per request, and finite number of threads. Restored the
+  API-first design paragraph and removed the repeated DoS explanation.
+  Verified the three upstream fences, include targets and markers.
+- Loopback tests for 21-03, 21-05–07 and 21-09–11 passed outside the
+  sandbox with bounded socket and process timeouts and cleanup. Verified
+  HTTP 200, HTML body and HTTP 404 where applicable, serial blocking
+  in 21-10 and concurrent completion in 21-11. The sandbox denied bind.
+- §21.2 remainder: compared and proofread the compiler-driven API,
+  size validation, thread handles, worker setup, channels, Arc/Mutex
+  ownership, dispatch, and temporary guard lifetime. Clarified that
+  hello adds a library target alongside its binary, recv takes &self
+  but Receiver is not Sync, and Rust 2024 if-let failure drops
+  scrutinee temporaries before entering else.
+- §21.3 and summary: compared and proofread Drop, the move error,
+  Vec::drain, Option::take, channel disconnection after queued messages,
+  worker joining, the sample trace, extension ideas, and closing text.
+- Chapter-wide static review verified 49 exact fences, listing numbers,
+  include targets and markers, explicit compatibility anchors, local
+  cross-references, and the introductory image target. Example sources,
+  manifests and HTML match upstream. Four diagnostic captures retain
+  their existing local path/format differences.
+- Stable 1.99.0 offline Cargo checks passed for the referenced positive
+  stages and reproduced E0433, E0599 (two stages), E0382 and E0507 in
+  the five negative stages. Two unreferenced scaffolds (no-listing-05
+  and no-listing-06) are outside the published walkthrough; the former
+  failed with E0599 during exploratory checking.
+- The final library rejected a zero-size pool, ran two groups of four
+  concurrent jobs exactly once, and disconnected and joined all four
+  workers. Bounded loopback tests outside the sandbox confirmed exact
+  404 responses and successful HTML responses for 21-20, 21-21, 21-25
+  and the final example. The slow request blocked the other request
+  only in 21-21. The last two servers exited successfully after two
+  jobs, logged all four worker disconnects and joins, and refused a
+  third connection after exit.
+- Chapter 21 content review is complete. Next unreviewed page:
+  front matter, `src/title-page.md`, opening credits and edition note.
