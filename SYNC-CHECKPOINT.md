@@ -825,5 +825,11 @@ link/anchor validation remain pending.
 - Appendix F: compared and proofread the introduction and every entry.
   Preserved upstream URL order and all translation destinations, and
   localized the alternate Spanish label and the Persian entries.
-- Next unreviewed page: Appendix G, “How Rust Is Made and ‘Nightly
-  Rust’,” starting with its opening paragraph.
+- Appendix G: compared and proofread stability, release trains,
+  maintenance, unstable features, Rustup and the RFC process. Verified
+  all nine exact upstream fences and restored the unstable-features
+  anchor. Rustup listed the installed toolchains; installation of a
+  nightly toolchain and a persistent override were not performed.
+- All main chapters, front matter and Appendix A–G have now been
+  reviewed. Next: final book-wide references, coverage, terminology,
+  async examples, build and browser verification.
