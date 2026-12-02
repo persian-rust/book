@@ -805,5 +805,11 @@ link/anchor validation remain pending.
   range forms and confirmed the absolute-path distinction between 2015
   and 2024. The full mdBook build succeeded and all ten tables rendered
   with the expected row and column counts.
-- Next unreviewed page: Appendix C, “Derivable Traits,” starting with
-  its opening paragraph.
+- Appendix C: compared and proofread all six trait groups, verified
+  links to Chapters 4, 5 and 20, and repaired the broken Clone anchor
+  reference. Corrected generalizations about Clone, Copy, derived enum
+  ordering and equality, and Default on enums; used rand's current
+  random_range name. Stable 1.99.0 executed representative assertions
+  for derived equality, ordering, cloning, hashing and defaults.
+- Next unreviewed page: Appendix D, “Useful Development Tools,” starting
+  with its opening paragraph.
