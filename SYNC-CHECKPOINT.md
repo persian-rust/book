@@ -797,5 +797,13 @@ link/anchor validation remain pending.
   17-20 and 17-29 after fetching dependencies for 17-04 and 17-06.
   Other listings still encountered uncached locked dependency versions.
   These were compile checks; async examples were not executed.
-- Next unreviewed page: Appendix B, “Operators and Symbols,” starting
-  with its opening paragraph.
+- Appendix B: compared the introduction and all 116 rows in ten tables.
+  Restored upstream column structure, preserved syntax examples and trait
+  names, and standardized operator and type terminology. Corrected the
+  upstream PartialOrd attribution for range syntax and documented the
+  edition-dependent meaning of a leading ::. Rust 1.99.0 compiled both
+  range forms and confirmed the absolute-path distinction between 2015
+  and 2024. The full mdBook build succeeded and all ten tables rendered
+  with the expected row and column counts.
+- Next unreviewed page: Appendix C, “Derivable Traits,” starting with
+  its opening paragraph.
