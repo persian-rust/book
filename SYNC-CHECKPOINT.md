@@ -24,18 +24,18 @@ The live upstream tip remains unverified.
 | Chapter 14 | Complete, all six pages | Synchronized Cargo profiles, documentation, publishing, workspaces, installation and extensions | Complete | 38 exact fences, listing includes and figure paths checked. Offline profile builds, doctest, documentation, workspace, packaging, installation and extension checks passed. |
 | Chapter 15 | Complete, all seven pages | Synchronized smart pointers, cleanup, interior mutability, cycles and summary | Complete | 50 exact fences, all referenced content and local anchors checked. Stable example runs and expected failures verified. |
 | Chapter 16 | Complete, all five pages | Synchronized threads, channels, shared state, Send/Sync and summary | Complete | 29 exact fences, listings, includes and anchors checked. Stable example runs and expected failures reproduced. |
-| Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
+| Chapter 17 | Complete, all seven pages | Synchronized async/await, tasks, futures, streams and summary | Complete | 48 fences verified. Final checks compiled 20 published stages and reproduced five intentional errors. Selected runtime checks passed. |
 | Chapter 18 | Complete, all four pages | Synchronized OOP, trait objects, state pattern and type-driven transitions | Complete | 23 fences verified. Offline stable Cargo checks and runtime assertions passed as applicable. |
 | Chapter 19 | Complete, all four pages | Synchronized pattern positions, refutability, syntax and summary | Complete | 43 fences and include targets verified. Stable edition 2024 examples, diagnostics and warnings checked. |
 | Chapter 20 | Complete, all six pages | Synchronized unsafe Rust, advanced traits/types, closures and macros | Complete | 83 fences plus includes, listings and references verified. Applicable stable runs, compile failures, FFI and HelloMacro checked. |
-| Chapter 21 | Introduction complete | Synchronized the project plan and removed duplicate introduction content | Reviewed for introduction | Verified the single retained figure and RTL list. |
-| Title page and foreword | Compared | Updated against current upstream | Reviewed | Static local page-target checks |
-| Introduction | Pending | Pending | Pending | Pending |
-| Appendices A–D | Pending | Pending | Pending | Pending |
-| Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
-| Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
+| Chapter 21 | Complete, all four pages | Synchronized HTTP, thread pools, job dispatch, and graceful shutdown | Complete | 49 fences verified. Five intentional compile errors and bounded loopback, execution, and shutdown checks passed. |
+| Title page and foreword | Complete | Edition details and credits aligned | Complete | Built, local targets verified. |
+| Introduction | Complete | Restored the chapter map, current print edition, and Ferris descriptions | Complete | Built, asset and reference targets verified. |
+| Appendices A–D | Complete | Keywords, operator tables, derivable traits and tools aligned | Complete | Built and checked code, tool behavior, and intentional failures. |
+| Appendices E–F | Complete | Editions and translations aligned | Complete | Mixed-edition linking and translation URL parity verified. |
+| Appendix G | Complete | Release channels, instability, Rustup and RFCs aligned | Complete | Nine exact fences and reference targets verified. |
 
-Resume at §21.1, “Building a Single-Threaded Web Server”.
+Synchronization and final validation are recorded below.
 
 ## Chapter 1 section evidence
 
@@ -830,6 +830,51 @@ link/anchor validation remain pending.
   all nine exact upstream fences and restored the unstable-features
   anchor. Rustup listed the installed toolchains; installation of a
   nightly toolchain and a persistent override were not performed.
-- All main chapters, front matter and Appendix A–G have now been
-  reviewed. Next: final book-wide references, coverage, terminology,
-  async examples, build and browser verification.
+- All main chapters, front matter and Appendices A–G have been
+  reviewed. See the final validation below.
+
+
+## Final book-wide validation
+
+- Coverage: all 112 upstream Markdown filenames, including SUMMARY.md,
+  have Persian counterparts. All 111 ordered TOC destinations match.
+  The main book has 21 chapters with 79 section pages, three front
+  matter pages, and eight appendix pages. Semantic coverage is based on
+  the section evidence throughout this checkpoint. The final automated
+  pass also found no obvious English prose paragraphs left in the
+  current Markdown using a heuristic that excluded fenced code and
+  comments, and no unresolved merge markers. This scan does not
+  establish semantic equivalence or replace the earlier manual reviews.
+- mdBook 0.4.45 and the repository's preprocessors built the complete
+  Persian book. A crawl of 137 top-level rendered HTML files found no
+  unresolved local page, image, asset or fragment references. Checked
+  707 Markdown include targets, 358 marker pairs and eight explicit
+  numeric include ranges. The Chapter 11 benchmark link now uses the
+  published Rust documentation. Appendix C and Appendix G references
+  resolve to their local anchors.
+- Headless Chromium screenshots of §21.2 and Appendix B verified RTL
+  prose, navigation and table layout, LTR Rust blocks and appendix
+  operators, and legible inline HTTP paths after content-level direction
+  fixes. Other pages were checked in the generated HTML, without
+  individual visual inspection. The TOC labels for Chapter 21 and the
+  appendices were aligned with terminology in the revised pages.
+- Async recheck supersedes earlier dependency blocks. All 25 published
+  Cargo stages were rebuilt for compile validation with distinct
+  compiler metadata. Twenty compiled and the intended failures in
+  17-03, 17-18, 17-19, 17-21 and 17-23 reproduced E0752, E0425,
+  E0308, E0599 and E0277 respectively. Examples 17-06, 17-08, 17-13,
+  17-20 and 17-22 ran successfully and produced the expected task,
+  channel, timeout or stream output. The additional 17-42 example
+  printed 1 through 10 and exited. Network-dependent async examples
+  were compile-checked but not executed. Other examples outside this
+  runtime sample were not rerun. Unreferenced scaffolds 17-27, 17-28,
+  17-30 and 17-37 also fail to compile; they are outside the walkthrough.
+- The complete guessing game in 02-06 built with locked rand 0.10.1 and
+  passed a bounded input run that skipped invalid input and reached the
+  win branch. Rust checks used installed stable 1.99.0. Only stable was
+  installed in this environment, so exact pinned-channel and platform-
+  specific validation were not performed.
+- All changed paths since the Chapter 20 baseline are Markdown.
+  The protected configuration, CSS, JS, themes, fonts and toolchain
+  pin were preserved, and the English worktree stayed clean at the
+  checkpoint revision. No external package publishing was performed.
