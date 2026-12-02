@@ -25,7 +25,8 @@ The live upstream tip remains unverified.
 | Chapter 15 | Complete, all seven pages | Synchronized smart pointers, cleanup, interior mutability, cycles and summary | Complete | 50 exact fences, all referenced content and local anchors checked. Stable example runs and expected failures verified. |
 | Chapter 16 | Complete, all five pages | Synchronized threads, channels, shared state, Send/Sync and summary | Complete | 29 exact fences, listings, includes and anchors checked. Stable example runs and expected failures reproduced. |
 | Chapter 17 | Partial | §§17.3, 17.4 and 17.6 rewritten against upstream. §17.5 has the relocated join_all and pin! examples. §17.1 has a compatibility anchor. | Rewritten passages reviewed. §§17.0–17.2 and the rest of §17.5 pending. | All 13 includes in §§17.3–17.6 match upstream paths and have marker pairs. Cargo and mdBook blocked. |
-| Chapters 18–19 | Pending | Pending | Pending | Pending |
+| Chapter 18 | Complete, all four pages | Synchronized OOP, trait objects, state pattern and type-driven transitions | Complete | 23 fences verified. Offline stable Cargo checks and runtime assertions passed as applicable. |
+| Chapter 19 | Pending | Pending | Pending | Pending |
 | Chapter 20 | Pending | Corrected the never-type examples in §20.3 | Edited material only | Build pending |
 | Chapter 21 | Pending | Pending | Pending | Pending |
 | Title page and foreword | Compared | Updated against current upstream | Reviewed | Static local page-target checks |
@@ -34,12 +35,7 @@ The live upstream tip remains unverified.
 | Appendices E–F | Compared | E revised. F restored four links. | Reviewed | Static local page-target checks |
 | Appendix G | Pending | Updated main branch references | Edited material only | Build pending |
 
-Resume the final Persian prose review of §17.5 at “The Pin Type and the Unpin Trait”, then continue to §17.6.
-Continue sequentially. In Chapter 17,
-§§17.0–17.2 and the remaining paragraphs and illustrations of §17.5 still need
-review. Older async example directories and output snapshots need a consumer
-check before any removal. Verify terminology and rendered anchors across the
-book in the final review.
+Resume at the Chapter 19 introduction.
 
 ## Chapter 1 section evidence
 
@@ -609,3 +605,28 @@ link/anchor validation remain pending.
   nonterminating examples were not executed.
 - Next pending review: Chapter 18 opening, “Object-Oriented Programming
   Features of Rust.”
+
+## Chapter 18 section evidence
+
+- Introduction and §18.1: verified against the pinned source, including the quotation, both listings and include markers. Persian prose reviewed. Examples not executed.
+- §18.2: compared and proofread all paragraphs on extensible collections,
+  trait-object pointers, homogeneous generics, duck typing and dynamic dispatch.
+  Refreshed diagnostic 18-10 and restored the Chapter 20 Sized anchor.
+  Nine fences, listing metadata, includes, markers and local references checked.
+  Listing 18-9 compiled and ran offline with stable 1.99.0. Listing 18-10
+  reproduced E0277. Pinned rustup channel 1.99 was unavailable.
+- §18.3 opening and “Attempting Traditional Object-Oriented Style”: compared
+  and proofread the state pattern, four workflow requirements and listing 18-11
+  walkthrough. Verified the exact fence and its included source and markers.
+  Listing 18-11 is an intentionally incomplete scaffold and was not executed.
+- §18.3 remainder and summary: compared and proofread Post and State,
+  Option::take, content delegation, state-pattern trade-offs, exercises,
+  and type-enforced transitions. Preserved the Chapter 20 Sized anchor
+  and restored the macros anchor referenced by the state-pattern exercise.
+- Chapter-wide validation: all 23 fences, listing numbers, includes, markers
+  and internal reference anchors verified. Offline Cargo checked the
+  applicable library scaffolds and ran 18-9, 18-18 and 18-21. Reproduced
+  the intentional errors in 18-10, 18-11 and 18-17. A temporary client
+  confirmed DraftPost rejects content and approve at compile time.
+  Used rustc 1.99.0 (b940084d7 2026-09-28), installed stable.
+- Next unreviewed section: Chapter 19 introduction.

@@ -136,6 +136,8 @@ Rust نتیجه می‌گیرد که نوع `guess` همان `u32` است.
 `!` است. اگر در حلقه `break` می‌گذاشتیم، حلقه با رسیدن به آن پایان
 می‌یافت و این نتیجه دیگر برقرار نبود.
 
+<a id="dynamically-sized-types-and-the-sized-trait"></a>
+
 ### typeها با اندازه پویا (dynamic) و ویژگی `Sized`
 
 بیایید وارد جزئیات نوعی با اندازه‌ی پویا (Dynamically Sized Type یا DST) به نام `str` شویم
