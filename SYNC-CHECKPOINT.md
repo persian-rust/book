@@ -811,5 +811,11 @@ link/anchor validation remain pending.
   ordering and equality, and Default on enums; used rand's current
   random_range name. Stable 1.99.0 executed representative assertions
   for derived equality, ordering, cloning, hashing and defaults.
-- Next unreviewed page: Appendix D, “Useful Development Tools,” starting
-  with its opening paragraph.
+- Appendix D: compared and proofread rustfmt, cargo fix, Clippy and
+  rust-analyzer. Preserved all fenced examples and corrected the outdated
+  literal in the unused-mut diagnostic (42 instead of 0). Stable tools
+  verified rustfmt, the unused_mut warning, the exact cargo fix edit,
+  the intentional Clippy approx_constant error, and the warning-free
+  corrected code. IDE installation was not performed.
+- Next unreviewed page: Appendix E, “Editions,” starting with its
+  opening paragraph.
