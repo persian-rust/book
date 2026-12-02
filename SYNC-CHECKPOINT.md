@@ -765,3 +765,19 @@ link/anchor validation remain pending.
   third connection after exit.
 - Chapter 21 content review is complete. Next unreviewed page:
   front matter, `src/title-page.md`, opening credits and edition note.
+
+
+## Front matter and appendices
+
+- Chapter 21 commit 189c9c2d709dc6dfbf154775bac63e49d2e244f5 was pushed
+  to origin/main and verified with ls-remote outside the SSH sandbox.
+- Title page, foreword, and introduction: compared all paragraphs
+  against the pinned source and proofread all three pages. Restored
+  the third-edition publisher link, let...else in the chapter overview,
+  and Persian Ferris alt text. Documented both source repositories.
+  Retained the technically current rust-analyzer name where upstream
+  refers to the former Rust Language Server.
+- Verified all three Ferris images, local title-page targets, and ordered
+  TOC destination parity. Kept the custom Persian TOC groupings.
+- Next unreviewed content: appendix landing page, `src/appendix-00.md`,
+  then Appendix A, “Keywords.”
