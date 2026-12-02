@@ -822,5 +822,8 @@ link/anchor validation remain pending.
   cargo fix --edition, and corrected the upstream claim that edition
   effects are limited to parsing. Stable 1.99.0 compiled and ran mixed
   Rust 2015/2024 client and library examples in both directions.
-- Next unreviewed page: Appendix F, “Translations of the Book,” starting
-  with its opening paragraph.
+- Appendix F: compared and proofread the introduction and every entry.
+  Preserved upstream URL order and all translation destinations, and
+  localized the alternate Spanish label and the Persian entries.
+- Next unreviewed page: Appendix G, “How Rust Is Made and ‘Nightly
+  Rust’,” starting with its opening paragraph.
