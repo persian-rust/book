@@ -1,0 +1,144 @@
+name: Deploy Persian Rust Book
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full SHA of the current main commit with successful push CI
+        required: true
+        type: string
+      publish:
+        description: Publish to production after validation
+        default: false
+        type: boolean
+
+permissions: {}
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'persian-rust/book' &&
+      ((github.event_name == 'workflow_run' &&
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - name: Verify the source revision
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha || inputs.source_sha }}
+        run: |
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$current" != "$SOURCE_SHA" ]]; then
+            echo "Source is no longer the main tip. No deployment will be built."
+            exit 0
+          fi
+          run=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/main.yml/runs" \
+            -f branch=main -f event=push -f status=success -f head_sha="$SOURCE_SHA" \
+            --jq '.workflow_runs | map(select(.conclusion == "success")) | first | .id // empty')
+          if [[ -z "$run" ]]; then
+            echo "::error::This revision has no successful main push CI run."
+            exit 1
+          fi
+          echo "sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: steps.source.outputs.sha != ''
+        with:
+          ref: ${{ steps.source.outputs.sha }}
+          persist-credentials: false
+      - name: Build the tested revision
+        if: steps.source.outputs.sha != ''
+        env:
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          [[ "$(git rev-parse HEAD)" == "$SOURCE_SHA" ]]
+          rustup toolchain install 1.99 --profile minimal
+          mkdir -p "$RUNNER_TEMP/mdbook"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/rust-lang/mdBook/releases/download/v0.4.45/mdbook-v0.4.45-x86_64-unknown-linux-gnu.tar.gz \
+            | tar -xz -C "$RUNNER_TEMP/mdbook"
+          cargo +1.99 install --locked --path packages/mdbook-trpl --root "$RUNNER_TEMP/mdbook"
+          export PATH="$RUNNER_TEMP/mdbook/bin:$RUNNER_TEMP/mdbook:$PATH"
+          mdbook build --dest-dir "$RUNNER_TEMP/site"
+          test -s "$RUNNER_TEMP/site/index.html"
+          test -s "$RUNNER_TEMP/site/print.html"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.source.outputs.sha != ''
+        with:
+          name: persian-book-html
+          path: ${{ runner.temp }}/site
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: >-
+      needs.build.outputs.sha != '' && vars.BOOK_DEPLOY_ENABLED == 'true' &&
+      (github.event_name == 'workflow_run' || inputs.publish)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: https://rustbook.drunkleen.com
+    concurrency:
+      group: persian-book-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: persian-book-html
+          path: ${{ runner.temp }}/site
+      - name: Commit and publish generated changes
+        env:
+          SOURCE_SHA: ${{ needs.build.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+          BOOK_DEPLOY_TOKEN: ${{ secrets.BOOK_DEPLOY_TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          is_current() {
+            local current
+            current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+            [[ "$current" == "$SOURCE_SHA" ]]
+          }
+          if ! is_current; then
+            echo "Source is no longer the main tip, or the tip could not be verified."
+            exit 1
+          fi
+          test -n "$BOOK_DEPLOY_TOKEN"
+          dest="$RUNNER_TEMP/persian-book"
+          git clone --branch master --single-branch https://github.com/persian-rust/persian-book.git "$dest"
+          python3 ci/sync-deployment.py "$RUNNER_TEMP/site" "$dest"
+          git -C "$dest" add --all
+          if git -C "$dest" diff --cached --quiet; then
+            echo "Generated website is unchanged."
+            exit 0
+          fi
+          git -C "$dest" -c user.name='Persian Rust Book deployment' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Deploy Persian Rust Book from $SOURCE_SHA"
+          is_current
+          askpass=$(mktemp)
+          trap 'rm -f "$askpass"' EXIT
+          printf '%s\n' '#!/bin/sh' 'printf "%s\n" "$BOOK_DEPLOY_TOKEN"' > "$askpass"
+          chmod 700 "$askpass"
+          GIT_ASKPASS="$askpass" git -C "$dest" -c credential.helper= push \
+            https://x-access-token@github.com/persian-rust/persian-book.git HEAD:refs/heads/master
