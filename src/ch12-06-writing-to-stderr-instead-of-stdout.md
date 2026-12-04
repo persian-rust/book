@@ -69,7 +69,7 @@ How dreary to be somebody!
 
 نتیجهٔ اجرای موفق در خروجی استاندارد و پیام خطا در جریان خطای استاندارد نوشته می‌شود.
 
-<a id="summary"></a>
+<a id="chapter-12-summary"></a>
 
 ## خلاصه
 

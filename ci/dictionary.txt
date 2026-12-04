@@ -18,6 +18,7 @@ Amir
 anotherusername
 APIs
 app's
+arct
 aren
 args
 ArgumentV
@@ -58,6 +59,7 @@ booleans
 Bors
 BorrowMutError
 BoxMeUp
+boxt
 BTreeSet
 BufRead
 BufReader
@@ -69,7 +71,9 @@ Cagain
 callsite
 CamelCase
 cargodoc
+cargos
 centric
+cfgtest
 chacha
 ChangeColor
 ChangeColorMessage
@@ -85,6 +89,7 @@ combinator
 ConcreteType
 config
 Config
+configbuild
 confignew
 const
 consts
@@ -167,6 +172,7 @@ eprintln
 Erlang
 ErrorKind
 Español
+ETAPS
 eval
 executables
 ExitCode
@@ -228,6 +234,7 @@ Hmmm
 Hoare
 Hola
 homogenous
+href
 html
 http
 https
@@ -268,6 +275,7 @@ IpAddr
 IpAddrKind
 irst
 isize
+isnt
 iter
 iterator's
 JavaScript
@@ -280,6 +288,7 @@ Krycho
 lang
 LastWriteTime
 latin
+letelse
 liballoc
 libc
 libcollections
@@ -343,6 +352,7 @@ mutexes
 Mutexes
 MutexGuard
 mutext
+mutextarct
 MyAsyncStateMachine
 MyBox
 myprogram
@@ -376,6 +386,7 @@ OpenGL
 optimizations
 OptionalFloatingPointNumber
 OptionalNumber
+optiont
 OsStr
 OsString
 other's
@@ -392,7 +403,9 @@ param
 parameterize
 ParseIntError
 PartialEq
+partialeq
 PartialOrd
+partialord
 pbcopy
 PendingReview
 PendingReviewPost
@@ -439,6 +452,7 @@ refactoring
 refcell
 RefCell
 refcellt
+refcelltrct
 RefMut
 reformats
 refutability
@@ -450,11 +464,14 @@ representable
 request's
 resizes
 resizing
+resultt
 ReturnedError
 retweet
 rewordings
 rint
 ripgrep
+RngExt
+Rumbul
 runnable
 runtime
 runtimes
@@ -596,6 +613,7 @@ unsynchronized
 Unyank
 UpperCamelCase
 URIs
+urls
 UsefulType
 username
 USERPROFILE

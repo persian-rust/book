@@ -878,3 +878,29 @@ link/anchor validation remain pending.
   The protected configuration, CSS, JS, themes, fonts and toolchain
   pin were preserved, and the English worktree stayed clean at the
   checkpoint revision. No external package publishing was performed.
+
+## CI repair after synchronization
+
+- GitHub Actions run 21 (46978297398) failed in doctests and spellcheck;
+  both package suites passed. The checkout selected Rust 1.99.1 to build
+  trpl, but mdBook starts rustdoc in a temporary directory, where rustup
+  fell back to the workflow's Rust 1.85.1 default. Reproduced all 20
+  E0514 errors locally. The approved workflow correction selects Rust
+  1.99 explicitly for both cargo and the mdBook process tree. The test
+  job now reports both compiler and rustdoc versions.
+- Reproduced the Aspell failure with CI's Aspell 0.60.8.2 and English
+  dictionary. Added the 18 reported valid tokens: Rust identifiers and
+  established compatibility fragments, the HTML href attribute, ETAPS,
+  Rumbul, and tokens from URL and Cargo wording. The spelling script and
+  its settings were unchanged.
+- Running the remaining lint steps exposed 14 duplicate IDs in the
+  generated print page. Gave chapter summary anchors chapter-specific
+  IDs and retained the unambiguous upstream lifetime anchors. The
+  ambiguous old fragment aliases were removed from the lifetime page;
+  no book-internal links used them or the old summary IDs.
+- The corrected full doctest run passed using Rust 1.99.1 and mdBook
+  0.4.45. Both package commands passed (37 tools tests and 50 preprocessor
+  tests; one pre-existing ignored tools test). ShellCheck 0.11.0, Aspell,
+  local-path lint, reference validation, mdBook build, and the upstream
+  link checker all passed. The link checker checked 4,707 links with zero
+  errors. git diff --check passed.

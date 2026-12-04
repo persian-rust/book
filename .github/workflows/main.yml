@@ -12,8 +12,7 @@ jobs:
     - name: Install Rust
       run: |
         rustup set profile minimal
-        rustup toolchain install 1.85 -c rust-docs
-        rustup default 1.85
+        rustup toolchain install 1.99 -c rust-docs
     - name: Install mdbook
       run: |
         mkdir bin
@@ -22,7 +21,8 @@ jobs:
     - name: Report versions
       run: |
         rustup --version
-        rustc -Vv
+        rustup run 1.99 rustc -Vv
+        rustup run 1.99 rustdoc -Vv
         mdbook --version
 
     # mdBook does not currently have particularly good support for “external”
@@ -33,10 +33,10 @@ jobs:
     - name: Build `trpl` crate
       run: |
         cd packages/trpl
-        cargo build
+        cargo +1.99 build
     - name: Run tests
       run:
-        mdbook test --library-path packages/trpl/target/debug/deps
+        rustup run 1.99 mdbook test --library-path packages/trpl/target/debug/deps
   package_tests:
     name: Run package tests
     runs-on: ubuntu-latest
